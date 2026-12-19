@@ -596,6 +596,22 @@
       h1.brand-banner .hero-logo { height: clamp(96px, 28vw, 140px); }
       h1.brand-banner .hero-art { width: min(100%, 440px); }
     }
+    /* ---- COS-70b: crisp vector banner; desktop hero as 2 columns so everything fits above the fold ---- */
+    .hero-copy .hero-banner { justify-content: flex-start; margin: 0 0 26px; }
+    .hero-copy h1.brand-banner { justify-content: flex-start; width: auto; gap: clamp(14px, 1.8vw, 34px); }
+    .hero-copy h1.brand-banner .hero-logo { height: clamp(110px, min(12.5vw, 22vh), 215px); }
+    .hero-copy h1.brand-banner .hero-art { width: min(520px, 34vw, 62vh); }
+    @media (min-width: 801px) {
+      .hero { padding-top: 26px; padding-bottom: 40px; }
+      .hero-inner { align-items: center; }
+      .hero .portrait { width: min(100%, 400px, 56vh); }
+    }
+    @media (max-width: 800px) {
+      .hero-copy .hero-banner { justify-content: center; }
+      .hero-copy h1.brand-banner { justify-content: center; width: 100%; }
+      .hero-copy h1.brand-banner .hero-logo { height: clamp(96px, 28vw, 140px); }
+      .hero-copy h1.brand-banner .hero-art { width: min(100%, 440px); }
+    }
     /* ---- COS-68: phones - 2x4 rotating gallery, full-width Before & After and tall pics ---- */
     @media (max-width: 640px) {
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
@@ -948,14 +964,14 @@
   </header>
 
   <div class="hero">
-   <div class="wrap hero-banner">
-    <h1 class="brand-banner">
-      <img class="hero-logo" src="assets/logo-dark-pink-heart.png" alt="Magnetic Glamour logo: hair silhouette with a pink heart necklace" width="579" height="760">
-      <img class="hero-art" src="assets/hero-banner.png" alt="Magnetic Glamour — Hair by Glory" width="1400" height="1057">
-    </h1>
-   </div>
    <div class="wrap hero-inner">
-    <div>
+    <div class="hero-copy">
+     <div class="hero-banner">
+      <h1 class="brand-banner">
+        <img class="hero-logo" src="assets/logo-dark-pink-heart.png" alt="Magnetic Glamour logo: hair silhouette with a pink heart necklace" width="579" height="760">
+        <img class="hero-art" src="assets/hero-banner.svg" alt="Magnetic Glamour — Hair by Glory" width="1400" height="1057">
+      </h1>
+     </div>
       <p class="eyebrow">Glory Marie · Lake Havasu City</p>
       <p class="lede">Precision balanced cutting and fashion color, with Glory Marie at Salon By InStyle inside JCPenney in Lake Havasu City.</p>
       <div class="actions">
