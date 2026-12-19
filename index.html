@@ -6,7 +6,11 @@
   <title>Magnetic Glamour — Hair by Glory | Hair Stylist in Lake Havasu City, AZ</title>
   <meta name="description" content="Glory Marie, Magnetic Glamour. Precision balanced cutting specialist and fashion color at JCPenney Salon in Lake Havasu City.">
   <link rel="canonical" href="https://magneticglamour.com/">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=3">
+  <link rel="shortcut icon" href="favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Magnetic Glamour">
   <meta property="og:title" content="Magnetic Glamour · Glory Marie">
@@ -566,6 +570,32 @@
       h1.brand-banner { font-size: clamp(44px, 13.6vw, 104px); }
       .hero-inner { margin-top: 4px; }
     }
+    /* ---- COS-70: Glory's original tilted banner artwork + solid-pink-heart logo on the left ---- */
+    h1.brand-banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 3vw, 48px);
+      width: 100%;
+    }
+    h1.brand-banner .hero-logo {
+      display: block;
+      flex: 0 0 auto;
+      height: clamp(120px, 15vw, 230px);
+      width: auto;
+    }
+    h1.brand-banner .hero-art {
+      display: block;
+      flex: 0 1 auto;
+      width: min(600px, 50vw);
+      height: auto;
+      max-width: 100%;
+    }
+    @media (max-width: 800px) {
+      h1.brand-banner { flex-direction: column; gap: 10px; }
+      h1.brand-banner .hero-logo { height: clamp(96px, 28vw, 140px); }
+      h1.brand-banner .hero-art { width: min(100%, 440px); }
+    }
     /* ---- COS-68: phones - 2x4 rotating gallery, full-width Before & After and tall pics ---- */
     @media (max-width: 640px) {
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
@@ -920,8 +950,8 @@
   <div class="hero">
    <div class="wrap hero-banner">
     <h1 class="brand-banner">
-      <span class="bb-line"><span class="bb-magnetic">Magnetic</span> <span class="bb-glamour">Glamour<svg class="bb-underline" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="bbStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e88"/><stop offset="0.72" stop-color="#ff2e88"/><stop offset="1" stop-color="#ffd6ea"/></linearGradient></defs><path d="M5 15 C 70 6, 190 4, 295 9" fill="none" stroke="url(#bbStroke)" stroke-width="4.5" stroke-linecap="round"/></svg></span></span>
-      <span class="bb-sub"><span class="bb-brace" aria-hidden="true">{</span><span class="bb-sub-text">HAIR BY GLORY</span><span class="bb-brace" aria-hidden="true">}</span></span>
+      <img class="hero-logo" src="assets/logo-dark-pink-heart.png" alt="Magnetic Glamour logo: hair silhouette with a pink heart necklace" width="579" height="760">
+      <img class="hero-art" src="assets/hero-banner.png" alt="Magnetic Glamour — Hair by Glory" width="1400" height="1057">
     </h1>
    </div>
    <div class="wrap hero-inner">
