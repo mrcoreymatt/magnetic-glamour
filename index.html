@@ -1039,6 +1039,148 @@
       0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
       100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); }
     }
+
+    /* ==== Portfolio redesign: From Glory's Chair (3-block desktop layout) ==== */
+    #work h2, #work .work-intro { text-align: center; }
+    #work .work-intro { margin-bottom: 30px; }
+    .ba-item { display: flex; flex-direction: column; min-width: 0; }
+    .ba-label {
+      display: block; text-align: center;
+      font-family: Outfit, Arial, sans-serif; font-style: normal;
+      font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--pink); font-weight: 500;
+      line-height: 1.2; padding: 0 0 10px;
+    }
+    .ba-item .shot { flex: 1 1 auto; }
+    .ba .shot img, .ba .shot:nth-child(2) img { object-position: 50% 50%; }
+    .ba .ba-item:nth-child(2) .shot img { object-position: 50% 40%; }
+    .ba > .ba-note {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic; font-size: 17px; line-height: 1.15;
+      color: var(--deep); text-align: center;
+      margin: 0; padding: 6px 1px 0; max-width: none;
+    }
+    .work-side > .tags { justify-content: center; margin: 0 0 18px; }
+
+    @media (min-width: 1001px) {
+      .work-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.5fr) minmax(0, 1.02fr);
+        column-gap: clamp(18px, 2vw, 36px);
+        align-items: stretch;
+      }
+      .ba { display: flex; flex-direction: column; }
+      .ba-grid {
+        flex: 1 1 auto; display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px; align-items: stretch;
+      }
+      .ba .shot { aspect-ratio: auto; height: 100%; min-height: 0; }
+      .ba > .ba-note { flex: 0 0 auto; min-height: 0; display: block; margin: 0; padding: 8px 1px 0; }
+      .work-side { display: flex; flex-direction: column; min-width: 0; }
+      .gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        justify-content: stretch; gap: 18px 14px;
+      }
+      .work-extra {
+        grid-column: auto; grid-row: auto;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px; margin-top: 0; align-self: stretch;
+        padding-top: calc(14px * 1.2 + 10px);
+      }
+      .work-extra .tile { display: flex; flex-direction: column; height: auto; padding-top: 0; }
+      .work-extra .shot { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; }
+      .work-extra .shot img { object-position: 50% 30%; }
+      .work-extra .tile figcaption { flex: 0 0 auto; min-height: 0; }
+      /* equal caption blocks so Before/After and right-side photo bottoms line up */
+      .ba > .ba-note, .work-extra .tile figcaption { min-height: 50px; }
+    }
+    @media (min-width: 801px) and (max-width: 1000px) {
+      .work-layout { grid-template-columns: auto minmax(0, 1fr); }
+      .work-extra { grid-column: 1 / -1; margin-top: 22px; }
+      .ba-grid { grid-template-columns: repeat(2, minmax(0, 170px)); }
+    }
+    @media (max-width: 800px) {
+      .work-layout { grid-template-columns: minmax(0, 1fr); }
+      .ba-grid { align-items: stretch; }
+      .ba .shot { aspect-ratio: 4 / 5; }
+      .ba-label { font-size: 13px; }
+      .ba > .ba-note { text-align: center; }
+      .tags { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work-foot .more-links { justify-content: center; width: 100%; }
+      .work-foot .actions { justify-content: center; width: 100%; }
+      .work-foot { align-items: center; }
+    }
+
+    /* ==== Centered section headers: From her reels, FAQ, Find Glory Marie ==== */
+    #faq h2, #faq .section-note, #visit h2 { text-align: center; }
+    .reel-head { text-align: center; margin: 0 0 32px; }
+    .reel-head .eyebrow { margin: 0 0 10px; }
+    .reel-head h2 { margin: 0; }
+    .reel-card { text-align: center; }
+    .reel-card .actions { justify-content: center; }
+
+    /* ==== Find Glory Marie: centered heading + symmetrical 3-column row ==== */
+    #visit h2 { text-align: center; margin-bottom: 28px; }
+    .visit .visit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 24px 32px;
+      align-items: center;
+    }
+    .visit .visit-grid > div:first-child { text-align: center; }
+    .visit .visit-grid > div:first-child p {
+      font-size: 20px; line-height: 1.5; margin: 0;
+    }
+    .visit .visit-grid > div:first-child p + p { margin-top: 8px; }
+    .visit .visit-actions { justify-content: center; align-items: center; margin-top: 0; flex-wrap: nowrap; }
+    .visit .links.social-list { align-items: center; justify-self: center; }
+    .visit .visit-map { width: 100%; max-width: none; margin-left: 0; margin-right: 0; box-sizing: border-box; }
+    @media (max-width: 900px) {
+      .visit .visit-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; justify-items: center; }
+      .visit .visit-grid > div { width: 100%; }
+      .visit .visit-actions { flex-wrap: wrap; }
+      .visit .links.social-list { align-items: center; }
+    }
+
+    /* visit: keep each social row on one line; balanced side columns */
+    @media (min-width: 901px) {
+      .visit .visit-grid { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+      .visit .links.social-list a.social-row { flex-wrap: nowrap; white-space: nowrap; }
+      .visit .visit-grid > div:first-child p { white-space: nowrap; }
+    }
+    .visit .visit-grid > div:first-child p { line-height: 1.45; }
+    .visit .visit-grid > div:first-child p + p { margin-top: 10px; }
+    @media (max-width: 900px) {
+      .visit .links.social-list a.social-row { justify-content: center; }
+    }
+
+    @media (min-width: 901px) {
+      .visit .visit-actions > a { white-space: nowrap; }
+    }
+    @media (min-width: 901px) and (max-width: 1400px) {
+      .visit .visit-actions > a { padding-left: 16px; padding-right: 16px; }
+      .visit .visit-grid { column-gap: 22px; }
+    }
+    @media (max-width: 420px) {
+      .visit .links.social-list a.social-row { flex-wrap: nowrap; white-space: nowrap; font-size: 16px; gap: 6px; }
+      .visit .visit-grid > div:first-child p { font-size: 18px; }
+    }
+
+    @media (min-width: 901px) and (max-width: 1400px) {
+      .visit .visit-grid { column-gap: 12px; }
+    }
+    @media (min-width: 901px) and (max-width: 1340px) {
+      .visit .visit-grid { grid-template-columns: minmax(0, 1fr); row-gap: 26px; justify-items: center; }
+      .visit .visit-grid > div:first-child p { white-space: normal; }
+    }
+
+    /* FAQ polish: centered heading and centered card text */
+    #faq h2, #faq .section-note { text-align: center; }
+    .faq-item, .faq-item h3, .faq-item p { text-align: center; }
   </style>
   <script type="application/ld+json">
 {
@@ -1070,7 +1212,7 @@
     }
   ],
   "sameAs": [
-    "https://www.instagram.com/MagneticGlamour",
+    "https://www.instagram.com/magneticglamour/",
     "https://www.facebook.com/profile.php?id=61556162167395",
     "https://www.tiktok.com/@magneticglamour"
   ]
@@ -1082,7 +1224,7 @@
    <div class="wrap header-inner">
     <div class="brand-lockup"><img src="assets/logo.png" alt="Magnetic Glamour logo"><div class="brand">Magnetic <em>Glamour</em></div></div>
     <nav>
-      <a href="#work">Her work</a>
+      <a href="#work">Portfolio</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#visit">Visit</a>
@@ -1116,7 +1258,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c-3.8 0-6.8 3-6.8 6.8 0 5 6.8 12.8 6.8 12.8s6.8-7.8 6.8-12.8c0-3.8-3-6.8-6.8-6.8zm0 9.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>
         </a>
         <span class="socials">
-          <a href="https://www.instagram.com/MagneticGlamour" aria-label="Glory on Instagram" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.instagram.com/magneticglamour/" aria-label="Glory on Instagram" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zM17.4 6.1a1.15 1.15 0 1 1-1.15 1.15A1.15 1.15 0 0 1 17.4 6.1z"/></svg>
           </a>
           <a href="https://www.facebook.com/profile.php?id=61556162167395" aria-label="Glory on Facebook" target="_blank" rel="noopener noreferrer">
@@ -1136,26 +1278,30 @@
 
   <section id="work">
    <div class="wrap">
-    <h2>Her work</h2>
-    <p class="work-intro">Color transformations, precision cuts, and styling from Glory&#8217;s chair in Lake Havasu City.</p>
-    <ul class="tags" aria-label="Specialties">
-      <li>Precision balanced cutting</li>
-      <li>Fashion color</li>
-    </ul>
-
+    <h2>From Glory&#8217;s Chair</h2>
+    <p class="work-intro">Color transformations, precision cuts, and styling in Lake Havasu City.</p>
     <div class="work-layout">
     <div class="ba">
-      <div class="ba-head">
-        <h3>Before &amp; after</h3>
-      </div>
       <div class="ba-grid">
+        <div class="ba-item">
+        <span class="ba-label">Before</span>
         <button class="shot" type="button" data-full="work-gallery/before-blonde.jpg" data-cap="Before" data-kind="Brassy, grown-out blonde"><img src="work-gallery/thumbs/before-blonde.jpg" srcset="work-gallery/thumbs/before-blonde-lg.jpg 2x" alt="Before: long brassy grown-out blonde hair" loading="lazy"></button>
+        </div>
+        <div class="ba-item">
+        <span class="ba-label">After</span>
         <button class="shot" type="button" data-full="work-gallery/after-blonde.jpg" data-cap="After" data-kind="Cool ash blonde, precision blunt cut"><img src="work-gallery/thumbs/after-blonde.jpg" srcset="work-gallery/thumbs/after-blonde-lg.jpg 2x" alt="After: cool ash blonde hair with a precision blunt cut" loading="lazy"></button>
+        </div>
       </div>
       <p class="ba-note">Brassy blonde to cool ash blonde with a precision blunt cut.</p>
     </div>
 
     <div class="work-side">
+      <ul class="tags" aria-label="Specialties">
+        <li>Precision balanced cutting</li>
+        <li>Fashion color</li>
+      </ul>
+
+
     <div class="gallery">
         <figure class="tile">
           <button class="shot rot" type="button" data-full="work-gallery/rotate/full/purple-blue-melt.jpg" data-cap="Purple &amp; blue melt" data-kind="Fashion color"><img src="work-gallery/thumbs/purple-blue-melt.jpg" alt="Purple hair melting into blue ends" loading="lazy"></button>
@@ -1193,20 +1339,21 @@
     </div>
     <div class="work-extra">
         <figure class="tile">
-          <button class="shot rot" type="button" data-full="work-gallery/rotate/full/red-side-profile.jpg" data-cap="Red, side profile" data-kind="Fashion color"><img src="work-gallery/thumbs/red-side-profile.jpg" alt="Long red hair, side profile view" loading="lazy"></button>
-          <figcaption>Red, side profile<small>Fashion color</small></figcaption>
+          <button class="shot rot" type="button" data-full="work-gallery/rotate/full/ig-09.jpg" data-cap="Platinum waves" data-kind="Styling"><img src="work-gallery/rotate/thumb/ig-09.jpg" alt="Platinum blonde waves, back view" loading="lazy"></button>
+          <figcaption>Platinum waves<small>Styling</small></figcaption>
         </figure>
         <figure class="tile">
-          <button class="shot rot" type="button" data-full="work-gallery/rotate/full/wet-blonde.jpg" data-cap="Blonde, wet" data-kind="Blonde"><img src="work-gallery/thumbs/wet-blonde.jpg" alt="Long blonde hair, wet, back view" loading="lazy"></button>
-          <figcaption>Blonde, wet<small>Blonde</small></figcaption>
+          <button class="shot rot" type="button" data-full="work-gallery/rotate/full/ig-42.jpg" data-cap="Blue &amp; violet bob" data-kind="Fashion color"><img src="work-gallery/rotate/thumb/ig-42.jpg" alt="Dark bob with blue and violet panels" loading="lazy"></button>
+          <figcaption>Blue &amp; violet bob<small>Fashion color</small></figcaption>
         </figure>
     </div>
     </div>
 
     <div class="work-foot">
       <div class="more-links">
-        <a class="more" href="https://www.instagram.com/MagneticGlamour" target="_blank" rel="noopener noreferrer">See more on Instagram &rarr;</a>
+        <a class="more" href="https://www.instagram.com/magneticglamour/" target="_blank" rel="noopener noreferrer">See more on Instagram &rarr;</a>
         <a class="more" href="https://www.facebook.com/profile.php?id=61556162167395" target="_blank" rel="noopener noreferrer">See more on Facebook &rarr;</a>
+        <a class="more" href="https://www.tiktok.com/@magneticglamour" target="_blank" rel="noopener noreferrer">See more on TikTok &rarr;</a>
       </div>
       <div class="actions">
         <a class="cta" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book with Glory</a>
@@ -1290,13 +1437,16 @@
   </section>
 
   <section class="reel" id="reel">
-   <div class="wrap reel-inner">
+   <div class="wrap">
+    <div class="reel-head">
+     <p class="eyebrow">From her reels</p>
+     <h2>You found your new stylist in Havasu</h2>
+    </div>
+    <div class="reel-inner">
     <a class="reel-thumb" href="https://www.facebook.com/reel/1426947499249611" target="_blank" rel="noopener noreferrer">
       <img src="assets/reel-cover.jpg" alt="Still from Glory's Facebook reel, you found your new stylist in Havasu" loading="lazy">
     </a>
     <div class="reel-card">
-      <p class="eyebrow">From her reels</p>
-      <h2>You found your new stylist in Havasu</h2>
       <div class="reel-details">
         <p>Salon By InStyle inside JCPenney</p>
         <p><a href="https://www.google.com/maps/search/?api=1&amp;query=5651+Hwy+95+N,+Lake+Havasu+City,+AZ+86404" target="_blank" rel="noopener noreferrer">5651 Hwy 95 N, Lake Havasu City, AZ 86404</a></p>
@@ -1311,6 +1461,7 @@
     <a class="reel-thumb reel-thumb-ig" href="https://www.instagram.com/p/DdJv1_PBe5j/" target="_blank" rel="noopener noreferrer">
       <img src="assets/ig-reel-cover.jpg" alt="Cover of Glory's Instagram reel, want this look? Book your color transformation" loading="lazy">
     </a>
+   </div>
    </div>
   </section>
 
@@ -1328,7 +1479,7 @@
 
   <section id="faq">
    <div class="wrap">
-    <h2>FAQ</h2>
+    <h2>Frequently Asked Questions</h2>
     <p class="section-note">Quick answers before you come in.</p>
     <div class="faq-grid">
       <div class="faq-item">
@@ -1341,7 +1492,7 @@
       </div>
       <div class="faq-item">
         <h3>Coming in for fashion color or blonding?</h3>
-        <p>Bring 2&ndash;3 inspiration photos&mdash;every color appointment starts with a quick consultation on your hair history and goals.</p>
+        <p>Bring 2&ndash;3 inspiration photos&mdash;every color appointment starts with a quick consultation on your hair history and goals. Or browse Glory’s <a href="#work">portfolio</a> and let her know what catches your eye.</p>
       </div>
       <div class="faq-item">
         <h3>Where is the salon located?</h3>
@@ -1359,13 +1510,13 @@
         <p>Salon By InStyle inside JCPenney</p>
         <p><a href="https://www.google.com/maps/search/?api=1&amp;query=5651+Hwy+95+N,+Lake+Havasu+City,+AZ+86404" target="_blank" rel="noopener noreferrer">5651 Hwy 95 N, Lake Havasu City, AZ 86404</a></p>
         <p>Monday, Wednesday &amp; Friday, 11 AM–5 PM</p>
-        <div class="visit-actions">
+      </div>
+      <div class="visit-actions">
           <a class="cta" href="tel:+19287641850">Call (928) 764-1850</a>
           <a class="ghost-dark" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online</a>
         </div>
-      </div>
       <div class="links social-list">
-        <a class="social-row" href="https://www.instagram.com/MagneticGlamour" target="_blank" rel="noopener noreferrer"><span class="social-brand social-ig"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</span><span class="social-dot" aria-hidden="true">·</span><span class="social-handle">@magneticglamour</span></a>
+        <a class="social-row" href="https://www.instagram.com/magneticglamour/" target="_blank" rel="noopener noreferrer"><span class="social-brand social-ig"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</span><span class="social-dot" aria-hidden="true">·</span><span class="social-handle">@magneticglamour</span></a>
         <a class="social-row" href="https://www.facebook.com/profile.php?id=61556162167395" target="_blank" rel="noopener noreferrer"><span class="social-brand social-fb"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 8h2.5V5H14c-2.5 0-4 1.5-4 4v2H7.5v3H10v7h3v-7h2.6l.6-3H13V9c0-.6.4-1 1-1z"/></svg>Facebook</span><span class="social-dot" aria-hidden="true">·</span><span class="social-handle">Glory Marie, Magnetic Glamour</span></a>
         <a class="social-row" href="https://www.tiktok.com/@magneticglamour" target="_blank" rel="noopener noreferrer"><span class="social-brand social-tt"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.2 4.2 0 0 1 15.5 3h-3v11.2a2.4 2.4 0 1 1-1.7-2.3V8.8a5.4 5.4 0 1 0 4.7 5.4V8.5a7.2 7.2 0 0 0 4.2 1.3V6.8a4.2 4.2 0 0 1-3.1-1z"/></svg>TikTok</span><span class="social-dot" aria-hidden="true">·</span><span class="social-handle">@magneticglamour</span></a>
       </div>
@@ -1441,7 +1592,7 @@
        that slot is showing right now. */
     (function () {
       var POOL = [{"id": "before-blonde", "thumb": "work-gallery/rotate/thumb/before-blonde.jpg", "full": "work-gallery/rotate/full/before-blonde.jpg", "cap": "Before", "kind": "Brassy, grown-out blonde", "alt": "Before: long brassy grown-out blonde hair"}, {"id": "after-blonde", "thumb": "work-gallery/rotate/thumb/after-blonde.jpg", "full": "work-gallery/rotate/full/after-blonde.jpg", "cap": "After", "kind": "Cool ash blonde, precision blunt cut", "alt": "After: cool ash blonde hair with a precision blunt cut"}, {"id": "purple-blue-melt", "thumb": "work-gallery/rotate/thumb/purple-blue-melt.jpg", "full": "work-gallery/rotate/full/purple-blue-melt.jpg", "cap": "Purple &amp; blue melt", "kind": "Fashion color", "alt": "Purple hair melting into blue ends"}, {"id": "precision-bob", "thumb": "work-gallery/rotate/thumb/precision-bob.jpg", "full": "work-gallery/rotate/full/precision-bob.jpg", "cap": "Precision bob", "kind": "Precision balanced cutting", "alt": "Textured black bob, precision cut"}, {"id": "copper-pink", "thumb": "work-gallery/rotate/thumb/copper-pink.jpg", "full": "work-gallery/rotate/full/copper-pink.jpg", "cap": "Copper &amp; pink", "kind": "Fashion color", "alt": "Copper red hair with pink peekaboo pieces"}, {"id": "deep-red", "thumb": "work-gallery/rotate/thumb/deep-red.jpg", "full": "work-gallery/rotate/full/deep-red.jpg", "cap": "Deep red", "kind": "Fashion color", "alt": "Long deep red hair, back view"}, {"id": "purple-magenta", "thumb": "work-gallery/rotate/thumb/purple-magenta.jpg", "full": "work-gallery/rotate/full/purple-magenta.jpg", "cap": "Purple &amp; magenta", "kind": "Fashion color", "alt": "Purple and magenta hair with blue ends"}, {"id": "balayage", "thumb": "work-gallery/rotate/thumb/balayage.jpg", "full": "work-gallery/rotate/full/balayage.jpg", "cap": "Balayage", "kind": "Fashion color", "alt": "Long blonde balayage with darker roots"}, {"id": "long-blonde", "thumb": "work-gallery/rotate/thumb/long-blonde.jpg", "full": "work-gallery/rotate/full/long-blonde.jpg", "cap": "Long blonde", "kind": "Blonde", "alt": "Long straight blonde hair, back view"}, {"id": "platinum-curls", "thumb": "work-gallery/rotate/thumb/platinum-curls.jpg", "full": "work-gallery/rotate/full/platinum-curls.jpg", "cap": "Platinum curls", "kind": "Curls", "alt": "Platinum blonde curls, styled"}, {"id": "red-side-profile", "thumb": "work-gallery/rotate/thumb/red-side-profile.jpg", "full": "work-gallery/rotate/full/red-side-profile.jpg", "cap": "Red, side profile", "kind": "Fashion color", "alt": "Long red hair, side profile view"}, {"id": "wet-blonde", "thumb": "work-gallery/rotate/thumb/wet-blonde.jpg", "full": "work-gallery/rotate/full/wet-blonde.jpg", "cap": "Blonde, wet", "kind": "Blonde", "alt": "Long blonde hair, wet, back view"}, {"id": "ig-06", "thumb": "work-gallery/rotate/thumb/ig-06.jpg", "full": "work-gallery/rotate/full/ig-06.jpg", "cap": "Rose red", "kind": "Fashion color", "alt": "Long rose red hair, back view"}, {"id": "ig-08", "thumb": "work-gallery/rotate/thumb/ig-08.jpg", "full": "work-gallery/rotate/full/ig-08.jpg", "cap": "Platinum waves", "kind": "Styling", "alt": "Platinum blonde waves, side view"}, {"id": "ig-09", "thumb": "work-gallery/rotate/thumb/ig-09.jpg", "full": "work-gallery/rotate/full/ig-09.jpg", "cap": "Platinum waves", "kind": "Styling", "alt": "Platinum blonde waves, back view"}, {"id": "ig-15", "thumb": "work-gallery/rotate/thumb/ig-15.jpg", "full": "work-gallery/rotate/full/ig-15.jpg", "cap": "Caramel balayage waves", "kind": "Balayage", "alt": "Caramel balayage waves, back view"}, {"id": "ig-20", "thumb": "work-gallery/rotate/thumb/ig-20.jpg", "full": "work-gallery/rotate/full/ig-20.jpg", "cap": "Golden blonde waves", "kind": "Blonde", "alt": "Golden blonde waves, back view"}, {"id": "ig-21", "thumb": "work-gallery/rotate/thumb/ig-21.jpg", "full": "work-gallery/rotate/full/ig-21.jpg", "cap": "Long ombre", "kind": "Color", "alt": "Long straight ombre hair, back view"}, {"id": "ig-23", "thumb": "work-gallery/rotate/thumb/ig-23.jpg", "full": "work-gallery/rotate/full/ig-23.jpg", "cap": "Slate blue bob", "kind": "Fashion color", "alt": "Sleek slate blue bob, side view"}, {"id": "ig-25", "thumb": "work-gallery/rotate/thumb/ig-25.jpg", "full": "work-gallery/rotate/full/ig-25.jpg", "cap": "Brunette bob with highlights", "kind": "Precision balanced cutting", "alt": "Wavy brunette bob with highlights, side view"}, {"id": "ig-35", "thumb": "work-gallery/rotate/thumb/ig-35.jpg", "full": "work-gallery/rotate/full/ig-35.jpg", "cap": "Teal &amp; violet bob", "kind": "Fashion color", "alt": "Teal and violet bob, back view"}, {"id": "ig-37", "thumb": "work-gallery/rotate/thumb/ig-37.jpg", "full": "work-gallery/rotate/full/ig-37.jpg", "cap": "Magenta curls", "kind": "Fashion color", "alt": "Magenta curly bob, back view"}, {"id": "ig-38", "thumb": "work-gallery/rotate/thumb/ig-38.jpg", "full": "work-gallery/rotate/full/ig-38.jpg", "cap": "Violet bob", "kind": "Fashion color", "alt": "Violet angled bob, side view"}, {"id": "ig-39", "thumb": "work-gallery/rotate/thumb/ig-39.jpg", "full": "work-gallery/rotate/full/ig-39.jpg", "cap": "Rose bob", "kind": "Fashion color", "alt": "Rose colored bob, back view"}, {"id": "ig-40", "thumb": "work-gallery/rotate/thumb/ig-40.jpg", "full": "work-gallery/rotate/full/ig-40.jpg", "cap": "Blue &amp; green bob", "kind": "Fashion color", "alt": "Blue bob with green melt, back view"}, {"id": "ig-41", "thumb": "work-gallery/rotate/thumb/ig-41.jpg", "full": "work-gallery/rotate/full/ig-41.jpg", "cap": "Burgundy melt", "kind": "Fashion color", "alt": "Dark hair with burgundy melt, back view"}, {"id": "ig-42", "thumb": "work-gallery/rotate/thumb/ig-42.jpg", "full": "work-gallery/rotate/full/ig-42.jpg", "cap": "Blue &amp; violet bob", "kind": "Fashion color", "alt": "Dark bob with blue and violet panels"}, {"id": "ig-44", "thumb": "work-gallery/rotate/thumb/ig-44.jpg", "full": "work-gallery/rotate/full/ig-44.jpg", "cap": "Rose gold pixie", "kind": "Fashion color", "alt": "Rose gold textured pixie, side view"}, {"id": "ig-46", "thumb": "work-gallery/rotate/thumb/ig-46.jpg", "full": "work-gallery/rotate/full/ig-46.jpg", "cap": "Highlighted waves", "kind": "Color", "alt": "Brunette waves with blonde highlights, side view"}, {"id": "ig-48", "thumb": "work-gallery/rotate/thumb/ig-48.jpg", "full": "work-gallery/rotate/full/ig-48.jpg", "cap": "Teal waves", "kind": "Fashion color", "alt": "Teal wavy bob, side view"}, {"id": "ig-53", "thumb": "work-gallery/rotate/thumb/ig-53.jpg", "full": "work-gallery/rotate/full/ig-53.jpg", "cap": "Golden blonde waves", "kind": "Blonde", "alt": "Golden blonde waves, styled"}, {"id": "ig-54", "thumb": "work-gallery/rotate/thumb/ig-54.jpg", "full": "work-gallery/rotate/full/ig-54.jpg", "cap": "Brunette waves", "kind": "Styling", "alt": "Brunette waves with highlights, side view"}];
-      var slots = Array.prototype.slice.call(document.querySelectorAll('#work .shot.rot'));
+      var slots = Array.prototype.slice.call(document.querySelectorAll('#work .gallery .shot.rot'));
       if (!slots.length || POOL.length < 2) return;
       var lb = document.getElementById('lightbox');
       var byId = {};
@@ -1456,8 +1607,8 @@
         var id = idFromPath(s.getAttribute('data-full'));
         return (id !== null && byId.hasOwnProperty(id)) ? byId[id] : -1;
       });
-      // Before/after photos stay fixed, so keep them out of the rotation too.
-      var fixed = Array.prototype.slice.call(document.querySelectorAll('#work .ba .shot')).map(function (s) {
+      // Before/after photos and the two tall feature photos stay fixed, so keep them out of the rotation too.
+      var fixed = Array.prototype.slice.call(document.querySelectorAll('#work .ba .shot, #work .work-extra .shot')).map(function (s) {
         var id = idFromPath(s.getAttribute('data-full'));
         return (id !== null && byId.hasOwnProperty(id)) ? byId[id] : -1;
       });
