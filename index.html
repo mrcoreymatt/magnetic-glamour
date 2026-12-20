@@ -1181,6 +1181,24 @@
     /* FAQ polish: centered heading and centered card text */
     #faq h2, #faq .section-note { text-align: center; }
     .faq-item, .faq-item h3, .faq-item p { text-align: center; }
+    .nw { white-space: nowrap; }
+    .about a.about-book { color: #ff2e88; text-decoration: underline; text-underline-offset: 3px; }
+    .about a.about-book:hover, .about a.about-book:focus-visible { color: #ff85bf; }
+
+    /* mobile nav: PORTFOLIO is wider than HER WORK; keep BOOK inside the viewport on small phones */
+    @media (max-width: 420px) {
+      nav a { margin-right: 8px; letter-spacing: 0.05em; }
+      nav a.nav-book { margin-right: 0; padding: 8px 12px; }
+    }
+
+    @media (max-width: 340px) {
+      nav a { margin-right: 6px; font-size: 11px; letter-spacing: 0.03em; }
+      nav a.nav-book { margin-right: 0; padding: 8px 10px; }
+    }
+
+    @media (max-width: 340px) {
+      .visit .links.social-list a.social-row { flex-wrap: wrap; white-space: normal; }
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -1472,7 +1490,7 @@
       <h2>Glory Marie</h2>
     </div>
     <div>
-      <p>Hi, I'm Glory Marie, the stylist behind Magnetic Glamour. I specialize in precision balanced cuts, and I'm a little obsessed with fashion color, from soft blondes to bold purples and reds. You'll find me at Salon By InStyle inside JCPenney in Lake Havasu City, Monday, Wednesday and Friday, 11 to 5.</p>
+      <p>Hi, I'm <span class="nw">Glory Marie</span>, the stylist behind <span class="nw">Magnetic Glamour</span>. I specialize in precision balanced cuts, and I'm a little obsessed with fashion color, from soft blondes to bold purples and reds. You'll find me at <span class="nw">Salon By InStyle</span> inside JCPenney in <span class="nw">Lake Havasu City</span>, <span class="nw">Mon, Wed &amp; Fri</span>, 11 to 5. <a class="about-book nw" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online &rarr;</a></p>
     </div>
    </div>
   </section>
