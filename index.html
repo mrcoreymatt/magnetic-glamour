@@ -1199,6 +1199,114 @@
     @media (max-width: 340px) {
       .visit .links.social-list a.social-row { flex-wrap: wrap; white-space: normal; }
     }
+
+    /* ==== From Her Reels: Corey's symmetrical 3-column mockup (reels flank centered info) ==== */
+    #reel .reel-inner {
+      display: grid;
+      grid-template-columns: clamp(200px, 17vw, 300px) minmax(0, 1fr) clamp(200px, 17vw, 300px);
+      gap: clamp(24px, 3.2vw, 56px);
+      align-items: center;
+    }
+    #reel .reel-thumb { display: block; width: 100%; max-width: none; justify-self: start; }
+    #reel .reel-thumb-ig { justify-self: end; }
+    #reel .reel-card {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: center;
+      min-width: 0;
+    }
+    #reel .reel-card .eyebrow { margin: 0 0 14px; }
+    #reel .reel-card h2 { margin: 0 0 30px; line-height: 1.1; }
+    #reel .reel-card p { font-size: 19px; line-height: 1.5; color: var(--muted); margin: 0 0 6px; }
+    #reel .reel-details { margin: 0 0 30px; }
+    #reel .reel-card .reel-details a {
+      color: var(--rose);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #reel .reel-card .actions { justify-content: center; gap: 12px; }
+    #reel .reel-cta-row { margin: 0 0 12px; }
+    #reel .reel-card .cta, #reel .reel-card .ghost { white-space: nowrap; }
+
+    @media (min-width: 901px) and (max-width: 1280px) {
+      #reel .reel-inner { grid-template-columns: clamp(170px, 16vw, 220px) minmax(0, 1fr) clamp(170px, 16vw, 220px); gap: 24px; }
+      #reel .reel-card h2 { font-size: 38px; margin-bottom: 24px; }
+      #reel .reel-details { margin-bottom: 24px; }
+      #reel .reel-card .cta, #reel .reel-card .ghost { padding: 12px 14px; font-size: 12px; letter-spacing: 0.08em; }
+      #reel .reel-card .actions { gap: 10px; }
+    }
+
+    @media (max-width: 900px) {
+      #reel .reel-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px 16px;
+        justify-items: center;
+      }
+      #reel .reel-card { grid-column: 1 / -1; order: -1; width: 100%; padding: 0; }
+      #reel .reel-thumb, #reel .reel-thumb-ig { max-width: 300px; width: 100%; justify-self: center; }
+      #reel .reel-card h2 { font-size: 38px; }
+    }
+    @media (max-width: 420px) {
+      #reel .reel-card h2 { font-size: 34px; margin-bottom: 22px; }
+      #reel .reel-card p { font-size: 17px; }
+      #reel .reel-card .cta, #reel .reel-card .ghost { padding: 12px 14px; font-size: 12px; letter-spacing: 0.08em; }
+      #reel .reel-card .actions { gap: 8px; }
+    }
+
+    /* reels: keep the heading and address on one line on desktop/tablet */
+    @media (min-width: 901px) {
+      #reel .reel-card h2 { font-size: clamp(30px, 3.2vw, 46px); white-space: nowrap; }
+      #reel .reel-card h2 .nw { white-space: nowrap; }
+    }
+    @media (max-width: 420px) {
+      #reel .reel-details p.nw, #reel .reel-details p.nw a { font-size: 15px; letter-spacing: 0.02em; }
+    }
+
+    /* reels: on phones let the heading wrap normally (the nowrap span is only for desktop) */
+    @media (max-width: 900px) {
+      #reel .reel-card h2 .nw { white-space: normal; }
+    }
+
+    @media (max-width: 340px) {
+      #reel .reel-details p.nw, #reel .reel-details p.nw a { white-space: normal; font-size: 15px; }
+    }
+
+    /* reels: narrow desktops/tablets - smaller heading and tighter reel buttons so nothing runs into the reels */
+    @media (min-width: 901px) and (max-width: 1180px) {
+      #reel .reel-card h2 { font-size: clamp(26px, 2.9vw, 34px); }
+      #reel .reel-card .ghost { padding: 11px 10px; font-size: 11px; letter-spacing: 0.06em; }
+      #reel .reel-card .cta { padding: 12px 12px; font-size: 11.5px; letter-spacing: 0.07em; }
+      #reel .reel-card .actions { gap: 8px; }
+    }
+
+    /* ==== Find Glory Marie: narrower, centered map under the 3-column row (desktop) ==== */
+    @media (min-width: 901px) {
+      .visit .visit-map { width: min(68%, 920px); margin: 28px auto 0; }
+    }
+    @media (max-width: 900px) {
+      .visit .visit-map { width: 100%; }
+    }
+
+    /* ==== Services: centered header to match the other section headers ==== */
+    #services h2, #services .section-note { text-align: center; }
+
+    /* ==== Hero: nudge the hair-silhouette logo up into the pocket under the M ==== */
+    .hero-brand h1.brand-banner .hero-logo { bottom: 9%; }
+
+    /* ==== About: pull the heading column and bio closer, centered as a pair (desktop) ==== */
+    @media (min-width: 801px) {
+      .about .about-inner {
+        grid-template-columns: auto minmax(0, 680px);
+        justify-content: center;
+        gap: clamp(32px, 5vw, 72px);
+        max-width: 1060px;
+        margin-left: auto;
+        margin-right: auto;
+        align-items: center;
+      }
+      .about .about-inner > div:first-child { white-space: nowrap; }
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -1297,7 +1405,7 @@
   <section id="work">
    <div class="wrap">
     <h2>From Glory&#8217;s Chair</h2>
-    <p class="work-intro">Color transformations, precision cuts, and styling in Lake Havasu City.</p>
+    <p class="work-intro">Color transformations, precision cuts, and styling in Lake Havasu City</p>
     <div class="work-layout">
     <div class="ba">
       <div class="ba-grid">
@@ -1384,7 +1492,7 @@
   <section id="services">
    <div class="wrap">
     <h2>Services</h2>
-    <p class="section-note">Cuts, color, and styling tailored to you.</p>
+    <p class="section-note">Cuts, color, and styling tailored to you</p>
     <div class="cards">
       <article class="card">
         <div class="card-media">
@@ -1456,28 +1564,30 @@
 
   <section class="reel" id="reel">
    <div class="wrap">
-    <div class="reel-head">
-     <p class="eyebrow">From her reels</p>
-     <h2>You found your new stylist in Havasu</h2>
-    </div>
     <div class="reel-inner">
     <a class="reel-thumb" href="https://www.facebook.com/reel/1426947499249611" target="_blank" rel="noopener noreferrer">
       <img src="assets/reel-cover.jpg" alt="Still from Glory's Facebook reel, you found your new stylist in Havasu" loading="lazy">
     </a>
     <div class="reel-card">
+      <p class="eyebrow">From her reels</p>
+      <h2><span class="nw">You found your new stylist in Havasu</span></h2>
       <div class="reel-details">
-        <p>Salon By InStyle inside JCPenney</p>
-        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=5651+Hwy+95+N,+Lake+Havasu+City,+AZ+86404" target="_blank" rel="noopener noreferrer">5651 Hwy 95 N, Lake Havasu City, AZ 86404</a></p>
+        <p class="nw">Salon By InStyle inside JCPenney</p>
+        <p class="nw"><a href="https://www.google.com/maps/search/?api=1&amp;query=5651+Hwy+95+N,+Lake+Havasu+City,+AZ+86404" target="_blank" rel="noopener noreferrer">5651 Hwy 95 N, Lake Havasu City, AZ 86404</a></p>
         <p>Monday, Wednesday &amp; Friday · 11 AM–5 PM</p>
       </div>
-      <div class="actions">
+      <div class="actions reel-cta-row">
         <a class="cta" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book with Glory</a>
+        <a class="cta reel-call" href="tel:+19287641850">Call (928) 764-1850</a>
+      </div>
+      <div class="actions reel-link-row">
         <a class="ghost" href="https://www.facebook.com/reel/1426947499249611" target="_blank" rel="noopener noreferrer">Facebook reel</a>
         <a class="ghost" href="https://www.instagram.com/p/DdJv1_PBe5j/" target="_blank" rel="noopener noreferrer">Instagram reel</a>
+        <a class="ghost" href="https://www.tiktok.com/@magneticglamour/video/7716075313393863950" target="_blank" rel="noopener noreferrer">TikTok reel</a>
       </div>
     </div>
-    <a class="reel-thumb reel-thumb-ig" href="https://www.instagram.com/p/DdJv1_PBe5j/" target="_blank" rel="noopener noreferrer">
-      <img src="assets/ig-reel-cover.jpg" alt="Cover of Glory's Instagram reel, want this look? Book your color transformation" loading="lazy">
+    <a class="reel-thumb reel-thumb-ig" href="https://www.tiktok.com/@magneticglamour/video/7716075313393863950" target="_blank" rel="noopener noreferrer">
+      <img src="assets/ig-reel-cover.jpg" alt="Cover of Glory's TikTok reel, want this look? Book your color transformation" loading="lazy">
     </a>
    </div>
    </div>
@@ -1490,7 +1600,7 @@
       <h2>Glory Marie</h2>
     </div>
     <div>
-      <p>Hi, I'm <span class="nw">Glory Marie</span>, the stylist behind <span class="nw">Magnetic Glamour</span>. I specialize in precision balanced cuts, and I'm a little obsessed with fashion color, from soft blondes to bold purples and reds. You'll find me at <span class="nw">Salon By InStyle</span> inside JCPenney in <span class="nw">Lake Havasu City</span>, <span class="nw">Mon, Wed &amp; Fri</span>, 11 to 5. <a class="about-book nw" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online &rarr;</a></p>
+      <p>Hi, I'm <span class="nw">Glory Marie</span>, the stylist behind <span class="nw">Magnetic Glamour</span>. I specialize in precision balanced cuts, and I'm a little obsessed with fashion color, from soft blondes to bold purples and reds. You'll find me at <span class="nw">Salon By InStyle</span> inside JCPenney in <span class="nw">Lake Havasu City</span>, <span class="nw">Mon, Wed &amp; Fri</span>, 11am–5pm. <a class="about-book nw" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online &rarr;</a></p>
     </div>
    </div>
   </section>
@@ -1498,7 +1608,7 @@
   <section id="faq">
    <div class="wrap">
     <h2>Frequently Asked Questions</h2>
-    <p class="section-note">Quick answers before you come in.</p>
+    <p class="section-note">Quick answers before you come in</p>
     <div class="faq-grid">
       <div class="faq-item">
         <h3>How do I book with Glory?</h3>
