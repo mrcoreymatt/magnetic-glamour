@@ -1327,6 +1327,242 @@
       .hero-brand h1.brand-banner { width: 80%; margin-left: auto; margin-right: auto; }
       .hero-side .portrait { width: min(100%, 240px); }
     }
+
+    /* ==== Hero: Corey's 3-column mock-up (logo+banner | info | portrait) ==== */
+    .hero-location {
+      margin: 2px 0 0;
+      color: #f3e6e1;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .hero-loc-break { display: none; }
+    .hero .portrait::before,
+    .hero .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 8px -8px -8px 8px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 1;
+    }
+    .hero .portrait::before {
+      border-top: 1.5px solid #ff2e88;
+      border-right: 1.5px solid #ff2e88;
+      border-bottom: 0;
+      border-left: 0;
+    }
+    .hero .portrait::after {
+      border-bottom: 1.5px solid #ff2e88;
+      border-left: 1.5px solid #ff2e88;
+      border-top: 0;
+      border-right: 0;
+    }
+    .hero .portrait img { z-index: 1; }
+
+    @media (min-width: 901px) {
+      .hero {
+        padding: 6px 7vw 4px;
+        overflow: visible;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.5fr) minmax(0, 1.02fr);
+        justify-content: stretch;
+        align-items: center;
+        column-gap: clamp(18px, 2vw, 36px);
+        row-gap: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        position: static;
+        left: 0;
+      }
+      .hero-brand {
+        justify-self: center;
+        align-self: center;
+        min-width: 0;
+        margin-right: 0;
+      }
+      .hero-brand h1.brand-banner {
+        position: relative;
+        display: block;
+        width: auto;
+        margin: 0;
+      }
+      .hero-brand h1.brand-banner .hero-art {
+        display: block;
+        width: clamp(330px, calc(330px + (100vw - 1440px) * 50 / 480), 380px);
+        max-width: none;
+        height: auto;
+      }
+      .hero-brand h1.brand-banner .hero-logo {
+        position: absolute;
+        display: block;
+        left: 0;
+        top: 53%;
+        bottom: auto;
+        width: auto;
+        height: 39%;
+      }
+      .hero-info {
+        justify-self: center;
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: max-content;
+        max-width: 36em;
+        min-width: 0;
+      }
+      .hero-info .eyebrow {
+        margin: 0 0 8px;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        line-height: 1.35;
+      }
+      .hero-info .lede {
+        margin: 0;
+        max-width: none;
+        color: #ffffff;
+        font-size: 16.5px;
+        line-height: 1.45;
+      }
+      .hero-location {
+        font-size: 15px;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+      .hero-info .hero-hours {
+        margin: 8px 0 14px;
+        color: #d8ccd2;
+        font-size: 13.5px;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+      }
+      .hero-info .actions {
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+      .hero-info .cta,
+      .hero-info .ghost {
+        white-space: nowrap;
+        padding: 12px 18px;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+      }
+      .hero-icons { margin-top: 12px; }
+      .hero .portrait {
+        justify-self: center;
+        align-self: center;
+        width: clamp(176px, calc(176px + (100vw - 1440px) * 32 / 480), 208px);
+        margin: 0 8px 8px 0;
+      }
+      #work { padding-top: 4px; }
+      #work h2 { margin-bottom: 4px; }
+      #work .work-intro { margin-bottom: 6px; }
+    }
+
+    @media (min-width: 901px) and (max-width: 1439px) {
+      .hero-brand h1.brand-banner .hero-art {
+        width: clamp(280px, 23.6vw, 340px);
+      }
+      .hero-brand h1.brand-banner .hero-logo {
+        top: 53%;
+        height: 39%;
+        width: auto;
+      }
+      .hero .portrait {
+        width: clamp(150px, 12.4vw, 180px);
+      }
+      .hero-info .lede { font-size: 15.5px; }
+      .hero-location { font-size: 14px; }
+    }
+
+    @media (min-width: 901px) and (max-width: 1199px) {
+      .hero-inner { column-gap: 0; }
+      .hero-brand h1.brand-banner .hero-art { width: clamp(250px, 26vw, 300px); }
+      .hero-brand h1.brand-banner .hero-logo { top: 53%; height: 39%; width: auto; }
+      .hero .portrait { width: clamp(132px, 14vw, 160px); }
+      .hero-location { white-space: normal; max-width: 22em; }
+      .hero-info .cta,
+      .hero-info .ghost { padding: 10px 12px; font-size: 11px; letter-spacing: 0.07em; }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 22px 7vw 28px;
+        overflow-x: hidden;
+      }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        position: static;
+        left: 0;
+      }
+      .hero-brand {
+        order: 1;
+        width: 100%;
+      }
+      .hero-brand h1.brand-banner {
+        position: relative;
+        display: block;
+        width: min(100%, 340px);
+        margin: 0 auto;
+      }
+      .hero-brand h1.brand-banner .hero-art {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .hero-brand h1.brand-banner .hero-logo {
+        position: absolute;
+        left: 0;
+        top: 53%;
+        bottom: auto;
+        height: 39%;
+        width: auto;
+      }
+      .hero .portrait {
+        order: 2;
+        width: min(100%, 220px);
+        margin: 0 8px 8px 0;
+        justify-self: center;
+      }
+      .hero-info {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+      }
+      .hero-info .lede {
+        margin: 0;
+        max-width: 22em;
+        color: #ffffff;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .hero-location {
+        max-width: 22em;
+        font-size: 15px;
+      }
+      .hero-loc-break { display: revert; }
+      .hero-info .hero-hours { margin: 8px 0 14px; }
+      .hero-info .actions {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .hero-icons { margin-top: 12px; }
+    }
 </style>
   <script type="application/ld+json">
 {
@@ -1387,13 +1623,10 @@
       <img class="hero-logo" src="assets/logo-dark-pink-heart.png" alt="Magnetic Glamour logo: hair silhouette with a pink heart necklace" width="579" height="760">
      </h1>
     </div>
-    <div class="hero-side">
-    <div class="portrait">
-      <img src="assets/glory-portrait.jpg" alt="Glory Marie of Magnetic Glamour">
-    </div>
     <div class="hero-info">
       <p class="eyebrow">Glory Marie · Lake Havasu City</p>
-      <p class="lede">Precision balanced cutting and fashion color<br>Salon By InStyle inside JCPenney in Lake Havasu City</p>
+      <p class="lede">Precision balanced cutting and fashion color</p>
+      <p class="hero-location">Salon By InStyle inside JCPenney<br class="hero-loc-break"> in Lake Havasu City</p>
       <p class="hero-hours">Mon · Wed · Fri, 11 AM–5 PM</p>
       <div class="actions">
         <a class="cta" href="tel:+19287641850">Call (928) 764-1850</a>
@@ -1416,9 +1649,9 @@
         </span>
       </div>
     </div>
+    <div class="portrait">
+      <img src="assets/glory-portrait.jpg" alt="Glory Marie of Magnetic Glamour">
     </div>
-   </div>
-  </div>
    </div>
   </div>
 
