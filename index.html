@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://magneticglamour.com/assets/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&family=Yellowtail&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Yellowtail&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #121014;
@@ -1182,6 +1182,17 @@
     #faq h2, #faq .section-note { text-align: center; }
     .faq-item, .faq-item h3, .faq-item p { text-align: center; }
     .nw { white-space: nowrap; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .about a.about-book { color: #ff2e88; text-decoration: underline; text-underline-offset: 3px; }
     .about a.about-book:hover, .about a.about-book:focus-visible { color: #ff85bf; }
 
@@ -1563,6 +1574,219 @@
       }
       .hero-icons { margin-top: 12px; }
     }
+
+    /* ==== Hero name: larger, stronger so Glory Marie anchors the center column ==== */
+    .hero-info .eyebrow {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    @media (min-width: 901px) {
+      .hero-info .eyebrow {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        line-height: 1.25;
+      }
+    }
+    @media (min-width: 901px) and (max-width: 1439px) {
+      .hero-info .eyebrow { font-size: 17.5px; letter-spacing: 0.13em; }
+    }
+    @media (max-width: 900px) {
+      .hero-info .eyebrow {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1.25;
+      }
+    }
+    @media (max-width: 420px) {
+      .hero-info .eyebrow { font-size: 16px; letter-spacing: 0.07em; }
+    }
+
+    /* ==== Client Reviews + Leave a Review ==== */
+    #reviews {
+      background: var(--cream);
+      padding: 64px 7vw 72px;
+      scroll-margin-top: 110px;
+    }
+    #reviews h2,
+    #reviews .section-note { text-align: center; }
+    #reviews .section-note { margin-bottom: 28px; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 0 0 28px;
+    }
+    .reviews-grid:not(:has(.review-card)) { display: none; margin: 0; }
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-top: 3px solid #ff2e88;
+      padding: 24px 22px 22px;
+      min-width: 0;
+    }
+    .review-stars {
+      margin: 0 0 10px;
+      color: #ff2e88;
+      letter-spacing: 0.12em;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .review-card blockquote {
+      margin: 0 0 14px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--deep);
+    }
+    .review-card footer {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .reviews-empty {
+      max-width: 36em;
+      margin: 0 auto 32px;
+      text-align: center;
+      color: var(--muted);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+    .review-form-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 32px 28px 28px;
+    }
+    .review-form-card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: 32px;
+      margin: 0 0 20px;
+      text-align: center;
+    }
+    .review-form { display: grid; gap: 16px; }
+    .review-form label,
+    .review-form legend {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--deep);
+    }
+    .review-form input[type="text"],
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 400;
+      font-size: 16px;
+      padding: 12px 14px;
+      border-radius: 0;
+    }
+    .review-form textarea { min-height: 132px; resize: vertical; }
+    .review-form input[type="text"]:focus,
+    .review-form select:focus,
+    .review-form textarea:focus {
+      outline: 2px solid #ff2e88;
+      outline-offset: 1px;
+      border-color: #ff2e88;
+    }
+    .review-form fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+    .star-rating {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .star-rating input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .star-rating label {
+      margin: 0;
+      cursor: pointer;
+      color: #d8cfd4;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 400;
+      padding: 2px;
+    }
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:focus-visible ~ label {
+      color: #ff2e88;
+    }
+    .star-rating input:focus-visible + label {
+      outline: 2px solid #ff2e88;
+      outline-offset: 2px;
+    }
+    .hp-field {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .review-form .cta {
+      justify-self: start;
+      border: 0;
+      cursor: pointer;
+      background: #ff2e88;
+      color: #ffffff;
+      font-family: inherit;
+    }
+    .review-form .cta:hover,
+    .review-form .cta:focus-visible { background: #ff5aa8; }
+    .review-form .cta:disabled { opacity: 0.7; cursor: wait; }
+    .review-note,
+    .review-status {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .review-status { color: var(--deep); font-weight: 500; }
+    .review-status.is-error { color: #b42318; }
+    .review-status.is-success { color: var(--deep); }
+    @media (max-width: 900px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+      #reviews { padding: 48px 7vw 56px; }
+      .review-form-card { padding: 24px 18px 22px; }
+      .reviews-empty { font-size: 22px; }
+    }
+    @media (max-width: 980px) {
+      nav a[href="#reviews"] { display: none; }
+    }
 </style>
   <script type="application/ld+json">
 {
@@ -1609,6 +1833,7 @@
       <a href="#work">Portfolio</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
       <a href="#visit">Visit</a>
       <a class="nav-book" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book</a>
     </nav>
@@ -1879,6 +2104,70 @@
         <h3>Where is the salon located?</h3>
         <p>Inside <a href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">JCPenney</a> at <a href="https://www.google.com/maps/search/?api=1&amp;query=5651+Hwy+95+N,+Lake+Havasu+City,+AZ+86404" target="_blank" rel="noopener noreferrer">5651 Hwy 95 N, Lake Havasu City, AZ 86404</a>.</p>
       </div>
+    </div>
+   </div>
+  </section>
+
+  <section id="reviews">
+   <div class="wrap">
+    <h2>Client Reviews</h2>
+    <p class="section-note">Kind words from Glory&#8217;s chair</p>
+    <div class="reviews-grid" id="approved-reviews">
+      <!--
+        Drop approved reviews here as:
+        <article class="review-card">
+          <p class="review-stars" aria-label="Rated 5 out of 5">★★★★★</p>
+          <blockquote>Approved client quote.</blockquote>
+          <footer>Client name · Service</footer>
+        </article>
+      -->
+    </div>
+    <p class="reviews-empty">Been in Glory&#8217;s chair? Share your experience below — approved reviews are featured here.</p>
+    <div class="review-form-card">
+      <h3>Leave a Review</h3>
+      <form class="review-form" id="review-form" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="review-honey">Company</label>
+          <input id="review-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+        <div>
+          <label for="review-name">Your Name</label>
+          <input id="review-name" name="name" type="text" required maxlength="80" autocomplete="name">
+        </div>
+        <div>
+          <label for="review-service">Service</label>
+          <select id="review-service" name="service">
+            <option value="">Optional</option>
+            <option>Precision Cut</option>
+            <option>Fashion Color</option>
+            <option>Blonde / Balayage</option>
+            <option>Styling</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Rating</legend>
+          <div class="star-rating" role="radiogroup" aria-label="Rating">
+            <input type="radio" id="star-5" name="rating" value="5" checked>
+            <label for="star-5" title="5 stars">★<span class="visually-hidden"> 5 stars</span></label>
+            <input type="radio" id="star-4" name="rating" value="4">
+            <label for="star-4" title="4 stars">★<span class="visually-hidden"> 4 stars</span></label>
+            <input type="radio" id="star-3" name="rating" value="3">
+            <label for="star-3" title="3 stars">★<span class="visually-hidden"> 3 stars</span></label>
+            <input type="radio" id="star-2" name="rating" value="2">
+            <label for="star-2" title="2 stars">★<span class="visually-hidden"> 2 stars</span></label>
+            <input type="radio" id="star-1" name="rating" value="1">
+            <label for="star-1" title="1 star">★<span class="visually-hidden"> 1 star</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="review-text">Your Review</label>
+          <textarea id="review-text" name="review" required maxlength="1200"></textarea>
+        </div>
+        <button class="cta" type="submit">Submit Review</button>
+      </form>
+      <p class="review-note">Every review is reviewed and approved before appearing on the site.</p>
+      <p class="review-status" id="review-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
     </div>
    </div>
   </section>
@@ -2236,6 +2525,68 @@
       closeBtn.addEventListener("click", closeVip);
       modal.addEventListener("click", function (e) { if (e.target === modal) closeVip(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeVip(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById("review-form");
+      var statusEl = document.getElementById("review-status");
+      var grid = document.getElementById("approved-reviews");
+      var empty = document.querySelector(".reviews-empty");
+      if (grid && empty && grid.querySelector(".review-card")) empty.hidden = true;
+      if (!form || !statusEl) return;
+
+      function setStatus(message, kind) {
+        statusEl.hidden = !message;
+        statusEl.textContent = message || "";
+        statusEl.classList.remove("is-error", "is-success");
+        if (kind) statusEl.classList.add(kind);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = (form.elements.name.value || "").trim();
+        var review = (form.elements.review.value || "").trim();
+        var service = form.elements.service.value || "";
+        var ratingInput = form.querySelector('input[name="rating"]:checked');
+        var rating = ratingInput ? ratingInput.value : "5";
+        var honey = form.elements._honey ? form.elements._honey.value : "";
+        if (!name || !review) {
+          setStatus("Please add your name and review before submitting.", "is-error");
+          return;
+        }
+        var submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        setStatus("Sending your review…", "");
+        fetch("https://formsubmit.co/ajax/mrcoreymatt@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name: name,
+            service: service || "Not specified",
+            rating: rating + " / 5",
+            review: review,
+            _honey: honey,
+            _subject: "New Magnetic Glamour Review (Pending Approval)",
+            _template: "table",
+            _captcha: "false"
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error("submit failed");
+          return res.json().catch(function () { return {}; });
+        }).then(function () {
+          form.reset();
+          var five = document.getElementById("star-5");
+          if (five) five.checked = true;
+          if (document.activeElement && form.contains(document.activeElement)) document.activeElement.blur();
+          setStatus("Thank you! Your review has been sent for approval.", "is-success");
+          statusEl.focus();
+        }).catch(function () {
+          setStatus("Sorry, your review could not be sent just now. Please try again, or call (928) 764-1850.", "is-error");
+        }).then(function () {
+          submitBtn.disabled = false;
+        });
+      });
     })();
   </script>
 </body>
