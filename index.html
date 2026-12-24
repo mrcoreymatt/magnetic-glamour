@@ -1787,6 +1787,35 @@
     @media (max-width: 980px) {
       nav a[href="#reviews"] { display: none; }
     }
+
+    /* ==== Hero lockup: pull the hair logo left so it clears the pink G ==== */
+    .hero-brand h1.brand-banner {
+      box-sizing: content-box;
+      padding-left: 23px;
+      width: max-content;
+      max-width: 100%;
+    }
+    .hero-brand h1.brand-banner .hero-logo {
+      left: 0;
+      top: 53%;
+      height: 40%;
+    }
+    @media (min-width: 1600px) {
+      .hero-brand h1.brand-banner { padding-left: 28px; }
+    }
+    @media (max-width: 900px) {
+      .hero-brand h1.brand-banner {
+        box-sizing: border-box;
+        padding-left: 22px;
+        width: min(100%, 340px);
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-brand h1.brand-banner .hero-art {
+        width: 100%;
+      }
+    }
 </style>
   <script type="application/ld+json">
 {
