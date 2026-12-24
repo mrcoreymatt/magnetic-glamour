@@ -1307,7 +1307,26 @@
       }
       .about .about-inner > div:first-child { white-space: nowrap; }
     }
-  </style>
+  
+    /* ---- v3 mockup: smaller banner + Glory photo, tops aligned, portfolio untouched ---- */
+    @media (min-width: 801px) {
+      .hero { padding-top: 12px; padding-bottom: 10px; }
+      .hero-inner { align-items: start; }
+      .hero-brand { align-self: start; }
+      .hero-brand h1.brand-banner { width: 52%; }
+      .hero .hero-side .portrait { width: min(100%, 136px); }
+      .hero-side .portrait { margin-bottom: 12px; }
+      .hero-side .eyebrow { margin-bottom: 6px; }
+      .hero-side .hero-hours { margin-bottom: 10px; }
+      .hero-icons { margin-top: 8px; }
+      #work { padding-top: 10px; }
+      #work .work-intro { margin-bottom: 10px; }
+    }
+    @media (max-width: 800px) {
+      .hero-brand h1.brand-banner { width: 80%; margin-left: auto; margin-right: auto; }
+      .hero-side .portrait { width: min(100%, 240px); }
+    }
+</style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
