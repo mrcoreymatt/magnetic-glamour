@@ -1366,23 +1366,22 @@
       }
       .hero-inner {
         display: grid;
-        grid-template-columns: 1fr auto 1fr;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.5fr) minmax(0, 1.02fr);
         justify-content: stretch;
         align-items: center;
-        column-gap: 0;
+        column-gap: clamp(18px, 2vw, 36px);
         row-gap: 0;
         width: 100%;
         max-width: none;
         margin: 0;
         position: static;
         left: 0;
-        --hero-gap: clamp(96px, calc(96px + (100vw - 1440px) * 96 / 480), 192px);
       }
       .hero-brand {
-        justify-self: end;
+        justify-self: center;
         align-self: center;
         min-width: 0;
-        margin-right: var(--hero-gap);
+        margin-right: 0;
       }
       .hero-brand h1.brand-banner {
         position: relative;
@@ -1455,10 +1454,10 @@
       }
       .hero-icons { margin-top: 12px; }
       .hero .portrait {
-        justify-self: start;
+        justify-self: center;
         align-self: center;
         width: clamp(176px, calc(176px + (100vw - 1440px) * 32 / 480), 208px);
-        margin: 0 8px 8px var(--hero-gap);
+        margin: 0 8px 8px 0;
       }
       #work { padding-top: 4px; }
       #work h2 { margin-bottom: 4px; }
@@ -1482,7 +1481,7 @@
     }
 
     @media (min-width: 901px) and (max-width: 1199px) {
-      .hero-inner { column-gap: 0; --hero-gap: 56px; }
+      .hero-inner { column-gap: 0; }
       .hero-brand h1.brand-banner .hero-art { width: clamp(250px, 26vw, 300px); }
       .hero-brand h1.brand-banner .hero-logo { top: 53%; height: 39%; width: auto; }
       .hero .portrait { width: clamp(132px, 14vw, 160px); }
