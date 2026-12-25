@@ -6,11 +6,11 @@
   <title>Magnetic Glamour — Hair by Glory | Hair Stylist in Lake Havasu City, AZ</title>
   <meta name="description" content="Glory Marie, Magnetic Glamour. Precision balanced cutting specialist and fashion color at JCPenney Salon in Lake Havasu City.">
   <link rel="canonical" href="https://magneticglamour.com/">
-  <link rel="icon" href="favicon.ico?v=4" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=4">
-  <link rel="shortcut icon" href="favicon.ico?v=4">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=4">
+  <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
+  <link rel="shortcut icon" href="favicon.ico?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Magnetic Glamour">
   <meta property="og:title" content="Magnetic Glamour · Glory Marie">
@@ -65,18 +65,13 @@
       justify-content: space-between;
       align-items: center;
     }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-lockup img { width: 68px; height: 62px; object-fit: contain; display: block; }
-    .brand {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 26px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      line-height: 1;
-    }
-    .brand em {
-      font-style: italic;
-      color: var(--rose);
+    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-lockup .brand-mark { width: 68px; height: 62px; object-fit: contain; display: block; flex: 0 0 auto; }
+    .brand-wordmark {
+      display: block;
+      height: 42px;
+      width: auto;
+      max-width: min(220px, 54vw);
     }
     nav a {
       color: var(--muted);
@@ -348,6 +343,7 @@
       .reel-card { padding: 24px; }
       .portrait { justify-self: start; width: min(100%, 340px); }
       .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .brand-wordmark { height: 38px; max-width: min(210px, 62vw); }
       nav a { margin-left: 0; margin-right: 16px; }
       nav { width: 100%; flex-wrap: nowrap; }
       nav a { margin-right: 12px; font-size: 12px; letter-spacing: 0.08em; }
@@ -1857,7 +1853,7 @@
 <body>
   <header>
    <div class="wrap header-inner">
-    <div class="brand-lockup"><img src="assets/logo.png" alt="Magnetic Glamour logo"><div class="brand">Magnetic <em>Glamour</em></div></div>
+    <div class="brand-lockup"><img class="brand-mark" src="assets/logo.png" alt=""><img class="brand-wordmark" src="assets/nav-wordmark.svg" alt="Magnetic Glamour" width="178" height="42"></div>
     <nav>
       <a href="#work">Portfolio</a>
       <a href="#services">Services</a>
