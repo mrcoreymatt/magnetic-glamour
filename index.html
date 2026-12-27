@@ -1901,6 +1901,108 @@
       .header-inner { align-items: center; }
       nav { justify-content: center; }
     }
+
+    /* ==== Restore left hair logo + larger Magnetic Glamour wordmark ==== */
+    .brand-lockup a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 0;
+    }
+    .brand-lockup .brand-mark {
+      display: block;
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+    .brand-wordmark {
+      display: block;
+      height: 56px;
+      width: auto;
+      max-width: min(168px, 46vw);
+    }
+    .hero-brand h1.brand-banner {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: clamp(6px, 0.7vw, 12px);
+      width: max-content;
+      max-width: 100%;
+      padding-left: 0;
+      margin: 0;
+    }
+    .hero-brand h1.brand-banner .hero-logo {
+      position: static;
+      display: block;
+      left: auto;
+      top: auto;
+      bottom: auto;
+      height: clamp(86px, 8.2vw, 118px);
+      width: auto;
+      flex: 0 0 auto;
+    }
+    .hero-brand h1.brand-banner .hero-art {
+      display: block;
+      width: clamp(236px, 24.2vw, 348px);
+      max-width: 100%;
+      height: auto;
+      flex: 0 1 auto;
+    }
+    @media (min-width: 901px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.32fr) minmax(0, 0.92fr);
+        column-gap: clamp(14px, 1.6vw, 28px);
+      }
+      .hero-brand { justify-self: start; }
+      .hero-brand h1.brand-banner .hero-art {
+        width: clamp(250px, 24.2vw, 348px);
+      }
+      .hero-brand h1.brand-banner .hero-logo {
+        position: static;
+        height: clamp(92px, 8.2vw, 118px);
+        width: auto;
+      }
+    }
+    @media (min-width: 901px) and (max-width: 1439px) {
+      .hero-brand h1.brand-banner .hero-art {
+        width: clamp(228px, 23.4vw, 312px);
+      }
+      .hero-brand h1.brand-banner .hero-logo {
+        height: clamp(84px, 8.4vw, 108px);
+      }
+    }
+    @media (min-width: 901px) and (max-width: 1199px) {
+      .hero-inner { column-gap: 10px; }
+      .hero-brand h1.brand-banner { gap: 6px; }
+      .hero-brand h1.brand-banner .hero-art { width: clamp(200px, 22.8vw, 248px); }
+      .hero-brand h1.brand-banner .hero-logo { height: clamp(76px, 8.6vw, 96px); }
+    }
+    @media (max-width: 900px) {
+      header { padding: 10px 7vw 12px; }
+      .brand-lockup .brand-mark { width: 46px; height: 46px; }
+      .brand-wordmark { height: 50px; max-width: min(150px, 52vw); }
+      .hero-brand h1.brand-banner {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 360px);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 0;
+      }
+      .hero-brand h1.brand-banner .hero-logo {
+        position: static;
+        height: clamp(78px, 22vw, 96px);
+        width: auto;
+      }
+      .hero-brand h1.brand-banner .hero-art {
+        width: min(62vw, 236px);
+      }
+    }
 </style>
   <script type="application/ld+json">
 {
@@ -1942,7 +2044,7 @@
 <body>
   <header>
    <div class="wrap header-inner">
-    <div class="brand-lockup"><a href="/" aria-label="Magnetic Glamour home"><img class="brand-logo" src="assets/logo-text-lockup.png" alt="Magnetic Glamour — Hair by Glory" width="440" height="289"></a></div>
+    <div class="brand-lockup"><a href="/" aria-label="Magnetic Glamour home"><img class="brand-mark" src="assets/logo-icon-sparkle.png" alt="" width="265" height="265"><img class="brand-wordmark" src="assets/logo-text-lockup.png" alt="Magnetic Glamour — Hair by Glory" width="440" height="289"></a></div>
     <nav>
       <a href="#work">Portfolio</a>
       <a href="#services">Services</a>
@@ -1958,7 +2060,8 @@
    <div class="wrap hero-inner">
     <div class="hero-brand">
      <h1 class="brand-banner">
-      <img class="hero-lockup" src="assets/logo-stacked-square.png" alt="Magnetic Glamour — Hair by Glory" width="327" height="327">
+      <img class="hero-logo" src="assets/logo-icon-sparkle.png" alt="" width="265" height="265">
+      <img class="hero-art" src="assets/logo-text-lockup.png" alt="Magnetic Glamour — Hair by Glory" width="440" height="289">
      </h1>
     </div>
     <div class="hero-info">
