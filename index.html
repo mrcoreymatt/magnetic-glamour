@@ -234,28 +234,24 @@
       margin: 0 0 22px;
       padding: 0;
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
     .about-points li {
-      position: relative;
-      padding: 0 0 0 22px;
+      background: #17161c;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 16px 18px 15px;
       color: #d8cfd4;
-      font-size: 17px;
-      line-height: 1.6;
-    }
-    .about-points li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.58em;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ff2e88;
+      font-size: 15px;
+      line-height: 1.5;
     }
     .about-points strong {
-      color: #ffffff;
+      display: block;
+      color: #ff2e88;
       font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      margin: 0 0 6px;
     }
     .about-cta { margin: 0; }
     .reel-inner {
@@ -1347,13 +1343,14 @@
     /* ==== Hero: nudge the hair-silhouette logo up into the pocket under the M ==== */
     .hero-brand h1.brand-banner .hero-logo { bottom: 9%; }
 
-    /* ==== About: heading beside the longer bio, top-aligned as a pair (desktop) ==== */
+    /* ==== About: wide editorial column so the 2x2 credential cards stay compact (desktop) ==== */
     @media (min-width: 801px) {
+      .about { padding: 48px 7vw 52px; }
       .about .about-inner {
-        grid-template-columns: auto minmax(0, 760px);
+        grid-template-columns: auto minmax(0, 1fr);
         justify-content: center;
-        gap: clamp(32px, 5vw, 72px);
-        max-width: 1140px;
+        gap: clamp(28px, 4vw, 56px);
+        max-width: 1180px;
         margin-left: auto;
         margin-right: auto;
         align-items: start;
@@ -1362,13 +1359,20 @@
         white-space: nowrap;
         padding-top: 4px;
       }
+      .about-copy p { font-size: 17px; line-height: 1.55; margin-bottom: 12px; }
+      .about-subhead { font-size: 28px; margin: 4px 0 12px; }
+      .about-cta { font-size: 16px; line-height: 1.55; }
     }
     @media (max-width: 800px) {
       .about { padding: 56px 7vw; }
       .about h2 { font-size: 40px; }
       .about-copy p { font-size: 16.5px; }
       .about-subhead { font-size: 26px; margin-top: 4px; }
-      .about-points li { font-size: 16px; }
+      .about-points {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .about-points li { font-size: 15.5px; padding: 15px 16px 14px; }
     }
   
     /* ---- v3 mockup: smaller banner + Glory photo, tops aligned, portfolio untouched ---- */
