@@ -6,11 +6,11 @@
   <title>Magnetic Glamour — Hair by Glory | Hair Stylist in Lake Havasu City, AZ</title>
   <meta name="description" content="Glory Marie, Magnetic Glamour. Precision balanced cutting specialist and fashion color at JCPenney Salon in Lake Havasu City.">
   <link rel="canonical" href="https://magneticglamour.com/">
-  <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
-  <link rel="shortcut icon" href="favicon.ico?v=5">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=5">
+  <link rel="icon" href="favicon.ico?v=6" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=6">
+  <link rel="shortcut icon" href="favicon.ico?v=6">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=6">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Magnetic Glamour">
   <meta property="og:title" content="Magnetic Glamour · Glory Marie">
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://magneticglamour.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Magnetic Glamour · Glory Marie, hair stylist in Lake Havasu City">
+  <meta property="og:image:alt" content="Magnetic Glamour — Hair by Glory neon logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Magnetic Glamour · Glory Marie">
   <meta name="twitter:description" content="Glory Marie, Magnetic Glamour. Precision balanced cutting specialist and fashion color at Salon By InStyle inside JCPenney in Lake Havasu City.">
@@ -1812,6 +1812,95 @@
         width: 100%;
       }
     }
+
+    /* ==== Neon logo mockup: Glory's black + magenta brand system ==== */
+    :root {
+      --rose: #ff2e88;
+      --pink: #ff2e88;
+      --pink-hover: #e01f74;
+      --gold: #ff2e88;
+      --line: #f0dce6;
+    }
+    header {
+      background: #000000;
+      border-bottom: 1px solid rgba(255, 46, 136, 0.32);
+      backdrop-filter: none;
+      padding: 10px 7vw;
+    }
+    .brand-lockup a { display: block; line-height: 0; }
+    .brand-logo {
+      display: block;
+      height: 68px;
+      width: auto;
+      max-width: min(220px, 58vw);
+    }
+    nav a { color: #d8ccd2; }
+    nav a:hover, nav a:focus-visible { color: #ff5aa8; }
+    nav a.nav-book { color: #ffffff; }
+    .hero { background: #000000; }
+    .hero-brand h1.brand-banner {
+      position: relative;
+      display: block;
+      padding-left: 0;
+      width: auto;
+      max-width: 100%;
+      margin: 0;
+    }
+    .hero-lockup {
+      display: block;
+      width: clamp(230px, 22vw, 320px);
+      height: auto;
+    }
+    footer {
+      background: #000000;
+      border-top: 1px solid rgba(255, 46, 136, 0.28);
+      padding: 28px 7vw 32px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      display: block;
+      height: 78px;
+      width: auto;
+      max-width: min(360px, 78vw);
+    }
+    .footer-domain {
+      margin: 0;
+      color: #c9bfc4;
+      letter-spacing: 0.08em;
+    }
+    #work { background: #fffbfd; }
+    #faq { background: #fffbfd; }
+    #reviews { background: #fffbfd; }
+    .review-form-card { border-color: rgba(255, 46, 136, 0.28); }
+    .tags li {
+      background: #ffffff;
+      border-color: #ff2e88;
+      color: #e61c76;
+    }
+    @media (min-width: 901px) {
+      .hero-lockup { width: clamp(240px, 20vw, 310px); }
+    }
+    @media (max-width: 900px) {
+      header { padding: 10px 7vw 12px; }
+      .brand-logo { height: 62px; }
+      .hero-brand h1.brand-banner {
+        padding-left: 0;
+        width: min(100%, 300px);
+      }
+      .hero-lockup { width: 100%; }
+      .footer-inner { justify-content: center; text-align: center; }
+      .footer-logo { height: 70px; margin: 0 auto; }
+    }
+    @media (max-width: 800px) {
+      .header-inner { align-items: center; }
+      nav { justify-content: center; }
+    }
 </style>
   <script type="application/ld+json">
 {
@@ -1820,7 +1909,7 @@
   "name": "Magnetic Glamour · Glory Marie",
   "url": "https://magneticglamour.com/",
   "image": "https://magneticglamour.com/assets/og-image.jpg",
-  "logo": "https://magneticglamour.com/assets/logo.png",
+  "logo": "https://magneticglamour.com/assets/logo-stacked-square.png",
   "telephone": "+1-928-764-1850",
   "address": {
     "@type": "PostalAddress",
@@ -1853,7 +1942,7 @@
 <body>
   <header>
    <div class="wrap header-inner">
-    <div class="brand-lockup"><img class="brand-mark" src="assets/logo.png" alt=""><img class="brand-wordmark" src="assets/nav-wordmark.svg" alt="Magnetic Glamour" width="178" height="42"></div>
+    <div class="brand-lockup"><a href="/" aria-label="Magnetic Glamour home"><img class="brand-logo" src="assets/logo-text-lockup.png" alt="Magnetic Glamour — Hair by Glory" width="440" height="289"></a></div>
     <nav>
       <a href="#work">Portfolio</a>
       <a href="#services">Services</a>
@@ -1869,8 +1958,7 @@
    <div class="wrap hero-inner">
     <div class="hero-brand">
      <h1 class="brand-banner">
-      <img class="hero-art" src="assets/hero-banner.svg" alt="Magnetic Glamour — Hair by Glory" width="2856" height="2156">
-      <img class="hero-logo" src="assets/logo-dark-pink-heart.png" alt="Magnetic Glamour logo: hair silhouette with a pink heart necklace" width="579" height="760">
+      <img class="hero-lockup" src="assets/logo-stacked-square.png" alt="Magnetic Glamour — Hair by Glory" width="327" height="327">
      </h1>
     </div>
     <div class="hero-info">
@@ -2220,7 +2308,12 @@
    </div>
   </section>
 
-  <footer><div class="wrap">magneticglamour.com<button class="egg-trigger" id="vip-trigger" type="button" aria-label="Magnetic Glamour">♥</button></div></footer>
+  <footer>
+    <div class="wrap footer-inner">
+      <img class="footer-logo" src="assets/logo-banner-wide.png" alt="Magnetic Glamour — Hair by Glory" width="400" height="188">
+      <p class="footer-domain">magneticglamour.com<button class="egg-trigger" id="vip-trigger" type="button" aria-label="Magnetic Glamour">♥</button></p>
+    </div>
+  </footer>
   <div class="vip-modal" id="vip-modal" role="dialog" aria-modal="true" aria-labelledby="vip-title" aria-hidden="true">
     <div class="vip-card">
       <div class="vip-badge" id="vip-badge">Secret 1 of 7 · VIP Chair #1</div>
