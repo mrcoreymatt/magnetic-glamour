@@ -219,7 +219,45 @@
       color: #f8efe9;
     }
     .about h2 { color: white; }
-    .about p { font-size: 20px; line-height: 1.55; margin: 0 0 14px; color: #f0ddd6; }
+    .about p { font-size: 18px; line-height: 1.65; margin: 0 0 16px; color: #f0ddd6; }
+    .about-copy { min-width: 0; }
+    .about-subhead {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: 30px;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 8px 0 16px;
+    }
+    .about-points {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .about-points li {
+      position: relative;
+      padding: 0 0 0 22px;
+      color: #d8cfd4;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .about-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2e88;
+    }
+    .about-points strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+    .about-cta { margin: 0; }
     .reel-inner {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr) 280px;
@@ -1189,8 +1227,16 @@
       white-space: nowrap;
       border: 0;
     }
-    .about a.about-book { color: #ff2e88; text-decoration: underline; text-underline-offset: 3px; }
-    .about a.about-book:hover, .about a.about-book:focus-visible { color: #ff85bf; }
+    .about a.about-book,
+    .about a.about-link {
+      color: #ff2e88;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .about a.about-book:hover,
+    .about a.about-book:focus-visible,
+    .about a.about-link:hover,
+    .about a.about-link:focus-visible { color: #ff85bf; }
 
     /* mobile nav: PORTFOLIO is wider than HER WORK; keep BOOK inside the viewport on small phones */
     @media (max-width: 420px) {
@@ -1301,18 +1347,28 @@
     /* ==== Hero: nudge the hair-silhouette logo up into the pocket under the M ==== */
     .hero-brand h1.brand-banner .hero-logo { bottom: 9%; }
 
-    /* ==== About: pull the heading column and bio closer, centered as a pair (desktop) ==== */
+    /* ==== About: heading beside the longer bio, top-aligned as a pair (desktop) ==== */
     @media (min-width: 801px) {
       .about .about-inner {
-        grid-template-columns: auto minmax(0, 680px);
+        grid-template-columns: auto minmax(0, 760px);
         justify-content: center;
         gap: clamp(32px, 5vw, 72px);
-        max-width: 1060px;
+        max-width: 1140px;
         margin-left: auto;
         margin-right: auto;
-        align-items: center;
+        align-items: start;
       }
-      .about .about-inner > div:first-child { white-space: nowrap; }
+      .about .about-inner > div:first-child {
+        white-space: nowrap;
+        padding-top: 4px;
+      }
+    }
+    @media (max-width: 800px) {
+      .about { padding: 56px 7vw; }
+      .about h2 { font-size: 40px; }
+      .about-copy p { font-size: 16.5px; }
+      .about-subhead { font-size: 26px; margin-top: 4px; }
+      .about-points li { font-size: 16px; }
     }
   
     /* ---- v3 mockup: smaller banner + Glory photo, tops aligned, portfolio untouched ---- */
@@ -2293,8 +2349,17 @@
       <p class="eyebrow">About</p>
       <h2>Glory Marie</h2>
     </div>
-    <div>
-      <p>Hi, I'm <span class="nw">Glory Marie</span>, the stylist behind <span class="nw">Magnetic Glamour</span>. I specialize in precision balanced cuts, and I'm a little obsessed with fashion color, from soft blondes to bold purples and reds. You'll find me at <span class="nw">Salon By InStyle</span> inside JCPenney in <span class="nw">Lake Havasu City</span>, <span class="nw">Mon, Wed &amp; Fri</span>, 11am–5pm. <a class="about-book nw" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online &rarr;</a></p>
+    <div class="about-copy">
+      <p>Hi, I’m Glory Marie—a Lake Havasu City stylist with nearly 15 years of experience behind the chair and the founder of Magnetic Glamour. My goal is simple: give you healthy, effortless hair that stands up to our desert sun and hard water; and teach you how to love and care for it at home! Whether you’re looking for seamless grey blending, dimensional blonding, a precision or alternative cut, or a bold fashion color, every service is customized to you.</p>
+      <p>From a child’s very first haircut to teens and adults in every chapter of life, my chair inside Salon By InStyle at JCPenney (Mon, Wed &amp; Fri, 11am–5pm) is a welcoming, judgment-free space for the whole family.</p>
+      <h3 class="about-subhead">Why Your Hair Is in Great Hands:</h3>
+      <ul class="about-points">
+        <li><strong>Honors Foundation:</strong> Graduated as a Phase Two Honor Student and Student of the Month at Paul Mitchell The School, actively participating in Product Knowledge (mastering what goes on your hair and why) and Student Council clubs to build strong teamwork and communication skills—plus winning a school competition to train at Paul Mitchell’s national hair show (Caper).</li>
+        <li><strong>Elite Salon Mastery:</strong> Completed a 1-year high-volume salon apprenticeship and 5 years of advanced cutting and color training at Southern California’s Julian Hans Hair Salon—a Redken Education Salon of the Year—training directly under founder and master point-cutter Saverio Ravenda.</li>
+        <li><strong>Educator &amp; Award Winner:</strong> Taught healthy hair-care and shampoo classes to incoming stylists at Julian Hans, and won a technical and avant-garde styling competition to train with world-renowned artists at the international Redken Symposium.</li>
+        <li><strong>Rooted in Lake Havasu:</strong> Relocated to my dream town to start my family and bring big-city technical precision to our local community.</li>
+      </ul>
+      <p class="about-cta"><a class="about-book" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online →</a> (Opens our JCPenney Lake Havasu salon portal—just sign in or create a quick account and select Glory Mattaliano as your stylist. Need help booking or have a hair question? Call the salon at <a class="about-link" href="tel:+19284861850">(928) 486-1850</a> or DM me anytime on <a class="about-link" href="https://www.instagram.com/magneticglamourazhairstylist/" target="_blank" rel="noopener noreferrer">Instagram</a> or <a class="about-link" href="https://www.facebook.com/profile.php?id=61556162167395" target="_blank" rel="noopener noreferrer">Facebook</a> <a class="about-link" href="https://www.instagram.com/magneticglamourazhairstylist/" target="_blank" rel="noopener noreferrer">@magneticglamourazhairstylist</a>!)</p>
     </div>
    </div>
   </section>
