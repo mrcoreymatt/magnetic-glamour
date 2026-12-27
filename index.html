@@ -254,6 +254,117 @@
       margin: 0 0 6px;
     }
     .about-cta { margin: 0; }
+    .about-milestones {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 0 0 22px;
+    }
+    .milestone-card {
+      margin: 0;
+      min-width: 0;
+      background: #17161c;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .milestone-shot {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #0d0c10;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .milestone-shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .35s ease;
+    }
+    .milestone-shot:hover img,
+    .milestone-shot:focus-visible img { transform: scale(1.03); }
+    .milestone-shot:focus-visible {
+      outline: 2px solid #ff2e88;
+      outline-offset: 2px;
+    }
+    .milestone-card figcaption { padding: 12px 12px 13px; }
+    .milestone-card strong {
+      display: block;
+      color: #ff2e88;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      margin: 0 0 6px;
+    }
+    .milestone-card figcaption span {
+      display: block;
+      color: #d8cfd4;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .milestone-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(17, 16, 20, 0.94);
+    }
+    .milestone-lightbox.open { display: flex; }
+    .milestone-lightbox figure {
+      margin: 0;
+      max-width: min(92vw, 900px);
+      text-align: center;
+    }
+    .milestone-lightbox img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      border: 1px solid rgba(255, 46, 136, 0.35);
+    }
+    .milestone-lightbox figcaption { margin-top: 12px; }
+    #milestone-lightbox-title {
+      display: block;
+      color: #ff2e88;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+    }
+    #milestone-lightbox-cap {
+      display: block;
+      font-family: Outfit, Arial, sans-serif;
+      font-style: normal;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #d8cfd4;
+      margin-top: 6px;
+    }
+    .milestone-lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: 1px solid rgba(243, 228, 222, 0.5);
+      color: #f3e4de;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .milestone-lb-close:focus-visible {
+      outline: 2px solid #ff2e88;
+      outline-offset: 2px;
+    }
     .reel-inner {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr) 280px;
@@ -1362,6 +1473,7 @@
       .about-copy p { font-size: 17px; line-height: 1.52; margin-bottom: 10px; }
       .about-subhead { font-size: 28px; margin: 2px 0 12px; }
       .about-points { margin-bottom: 16px; }
+      .about-milestones { margin-bottom: 16px; }
       .about-cta { font-size: 16px; line-height: 1.5; }
     }
     @media (max-width: 800px) {
@@ -1374,6 +1486,12 @@
         gap: 12px;
       }
       .about-points li { font-size: 15.5px; padding: 15px 16px 14px; }
+      .about-milestones {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .milestone-card strong { font-size: 13.5px; }
+      .milestone-card figcaption span { font-size: 12.5px; }
     }
   
     /* ---- v3 mockup: smaller banner + Glory photo, tops aligned, portfolio untouched ---- */
@@ -2364,6 +2482,44 @@
         <li><strong>Educator &amp; Award Winner:</strong> Taught healthy hair-care and shampoo classes to incoming stylists at Julian Hans, and won a technical and avant-garde styling competition to train with world-renowned artists at the international Redken Symposium.</li>
         <li><strong>Rooted in Lake Havasu:</strong> Relocated to my dream town to start my family and bring big-city technical precision to our local community.</li>
       </ul>
+      <div class="about-milestones" aria-label="Career milestones">
+        <figure class="milestone-card">
+          <button class="milestone-shot" type="button" data-full="assets/milestone-avant-garde.jpg" data-title="Avant-Garde Collage" data-cap="1st Place Winner: Julian Hans Hair Salon Creative &amp; Technical Styling Competition—which earned my spot to train at the international Redken Symposium." aria-label="View full photo: Avant-Garde Collage">
+            <img src="assets/milestone-avant-garde.jpg" alt="Glory with a rainbow avant-garde hair collage from the Julian Hans styling competition" width="1024" height="1022" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>Avant-Garde Collage</strong>
+            <span>1st Place Winner: Julian Hans Hair Salon Creative &amp; Technical Styling Competition—which earned my spot to train at the international Redken Symposium.</span>
+          </figcaption>
+        </figure>
+        <figure class="milestone-card">
+          <button class="milestone-shot" type="button" data-full="assets/milestone-level3.jpg" data-title="Level 3 Promotion" data-cap="Celebrating my promotion to Level 3 Stylist during my five years of advanced cutting and color mastery at Julian Hans Hair Salon." aria-label="View full photo: Level 3 Promotion">
+            <img src="assets/milestone-level3.jpg" alt="Glory celebrating her Level 3 Stylist promotion at Julian Hans Hair Salon" width="885" height="1173" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>Level 3 Promotion</strong>
+            <span>Celebrating my promotion to Level 3 Stylist during my five years of advanced cutting and color mastery at Julian Hans Hair Salon.</span>
+          </figcaption>
+        </figure>
+        <figure class="milestone-card">
+          <button class="milestone-shot" type="button" data-full="assets/milestone-balayage.jpg" data-title="Balayage Education" data-cap="Hands-on advanced balayage training with the team at Julian Hans Hair Salon." aria-label="View full photo: Balayage Education">
+            <img src="assets/milestone-balayage.jpg" alt="Glory with the Julian Hans Hair Salon team during advanced balayage training" width="1179" height="1170" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>Balayage Education</strong>
+            <span>Hands-on advanced balayage training with the team at Julian Hans Hair Salon.</span>
+          </figcaption>
+        </figure>
+        <figure class="milestone-card">
+          <button class="milestone-shot" type="button" data-full="assets/milestone-phase2.jpg" data-title="Phase 2 Station" data-cap="Earning my Phase Two Honors station at Paul Mitchell The School." aria-label="View full photo: Phase 2 Station">
+            <img src="assets/milestone-phase2.jpg" alt="Glory seated at her Phase Two Honors station at Paul Mitchell The School" width="693" height="1175" loading="lazy">
+          </button>
+          <figcaption>
+            <strong>Phase 2 Station</strong>
+            <span>Earning my Phase Two Honors station at Paul Mitchell The School.</span>
+          </figcaption>
+        </figure>
+      </div>
       <p class="about-cta"><a class="about-book" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online →</a> (Opens our JCPenney Lake Havasu salon portal—just sign in or create a quick account and select Glory Mattaliano as your stylist. Need help booking or have a hair question? Call the salon at <a class="about-link" href="tel:+19284861850">(928) 486-1850</a> or DM me anytime on <a class="about-link" href="https://www.instagram.com/magneticglamourazhairstylist/" target="_blank" rel="noopener noreferrer">Instagram</a> or <a class="about-link" href="https://www.facebook.com/profile.php?id=61556162167395" target="_blank" rel="noopener noreferrer">Facebook</a> <a class="about-link" href="https://www.instagram.com/magneticglamourazhairstylist/" target="_blank" rel="noopener noreferrer">@magneticglamourazhairstylist</a>!)</p>
     </div>
    </div>
@@ -2504,6 +2660,16 @@
       <figcaption></figcaption>
     </figure>
   </div>
+  <div class="milestone-lightbox" id="milestone-lightbox" role="dialog" aria-modal="true" aria-labelledby="milestone-lightbox-title" aria-hidden="true">
+    <button class="milestone-lb-close" type="button" aria-label="Close">&times;</button>
+    <figure>
+      <img alt="">
+      <figcaption>
+        <span id="milestone-lightbox-title"></span>
+        <span id="milestone-lightbox-cap"></span>
+      </figcaption>
+    </figure>
+  </div>
   <script>
     (function () {
       var lb = document.getElementById('lightbox');
@@ -2542,6 +2708,46 @@
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') show(i - 1);
         if (e.key === 'ArrowRight') show(i + 1);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var lb = document.getElementById('milestone-lightbox');
+      if (!lb) return;
+      var img = lb.querySelector('img');
+      var titleEl = document.getElementById('milestone-lightbox-title');
+      var capEl = document.getElementById('milestone-lightbox-cap');
+      var closeBtn = lb.querySelector('.milestone-lb-close');
+      var shots = Array.prototype.slice.call(document.querySelectorAll('.milestone-shot'));
+      var last = null;
+      function open(btn) {
+        last = document.activeElement;
+        img.src = btn.getAttribute('data-full');
+        img.alt = btn.querySelector('img').alt;
+        titleEl.textContent = btn.getAttribute('data-title') || '';
+        capEl.textContent = btn.getAttribute('data-cap') || '';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+      function close() {
+        if (!lb.classList.contains('open')) return;
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        img.removeAttribute('src');
+        if (last) last.focus();
+      }
+      shots.forEach(function (btn) {
+        btn.addEventListener('click', function () { open(btn); });
+      });
+      closeBtn.addEventListener('click', close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
       });
     })();
   </script>
