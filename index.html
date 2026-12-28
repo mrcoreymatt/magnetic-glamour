@@ -647,6 +647,16 @@
     .work-foot .more { color: var(--rose); font-size: 17px; }
     .work-foot .more-links { display: flex; gap: 8px 22px; flex-wrap: wrap; }
     .work-foot .actions { gap: 10px; }
+    .work-foot .cta {
+      background: var(--pink);
+      border: 1px solid var(--pink);
+      color: #ffffff;
+    }
+    .work-foot .cta:hover, .work-foot .cta:focus-visible {
+      background: var(--pink-hover);
+      border-color: var(--pink-hover);
+      color: #ffffff;
+    }
     .lightbox {
       position: fixed; inset: 0; z-index: 50; display: none;
       background: rgba(36, 24, 28, 0.92);
@@ -798,10 +808,21 @@
     .hero .eyebrow { color: #ff5aa8; }
     .hero .lede { color: #f3e6e1; }
     .hero .hero-hours { color: #e6d3cc; }
-    .hero .cta { background: #ff2e88; color: #ffffff; }
-    .hero .cta:hover, .hero .cta:focus-visible { background: #ff5aa8; }
-    .hero .ghost { border-color: #f3e6e1; color: #ffffff; }
+    .hero .cta { background: #ff2e88; color: #ffffff; border: 1px solid #ff2e88; }
+    .hero .cta:hover, .hero .cta:focus-visible { background: #ff5aa8; border-color: #ff5aa8; }
+    .hero .ghost { border-color: #f3e6e1; color: #ffffff; background: transparent; }
     .hero .ghost:hover, .hero .ghost:focus-visible { border-color: #ff2e88; color: #ff5aa8; }
+    .hero a.ghost[href^="tel:"] {
+      background: transparent;
+      border: 1px solid #f3e6e1;
+      color: #ffffff;
+    }
+    .hero a.ghost[href^="tel:"]:hover,
+    .hero a.ghost[href^="tel:"]:focus-visible {
+      background: transparent;
+      border-color: #ff2e88;
+      color: #ff5aa8;
+    }
     .hero .socials a { border-color: #f3e6e1; color: #ffffff; }
     .hero .socials a:hover, .hero .socials a:focus-visible { border-color: #ff2e88; color: #ff5aa8; }
     .hero a:focus-visible { outline: 2px solid #ff5aa8; outline-offset: 3px; }
@@ -1115,20 +1136,16 @@
       #services .cards { grid-template-columns: 1fr; }
     }
     /* ---- Unified Magnetic Glamour black + hot-pink palette across the full page ---- */
-    a.cta[href^="tel:"],
     a.ghost[href^="tel:"] {
-      background: var(--pink);
-      border: 1px solid var(--pink);
-      color: #ffffff;
-      transition: background .18s ease, border-color .18s ease;
+      background: transparent;
+      color: var(--deep);
+      border: 1px solid var(--deep);
     }
-    a.cta[href^="tel:"]:hover,
-    a.cta[href^="tel:"]:focus-visible,
     a.ghost[href^="tel:"]:hover,
     a.ghost[href^="tel:"]:focus-visible {
-      background: var(--pink-hover);
-      border-color: var(--pink-hover);
-      color: #ffffff;
+      background: transparent;
+      border-color: var(--pink);
+      color: var(--pink);
     }
     .nav-book {
       background: var(--pink) !important;
@@ -1450,6 +1467,16 @@
     #reel .reel-card .actions { justify-content: center; gap: 12px; }
     #reel .reel-cta-row { margin: 0 0 12px; }
     #reel .reel-card .cta, #reel .reel-card .ghost { white-space: nowrap; }
+    #reel .reel-card .cta {
+      background: var(--pink);
+      border: 1px solid var(--pink);
+      color: #ffffff;
+    }
+    #reel .reel-card .cta:hover, #reel .reel-card .cta:focus-visible {
+      background: var(--pink-hover);
+      border-color: var(--pink-hover);
+      color: #ffffff;
+    }
 
     @media (min-width: 901px) and (max-width: 1280px) {
       #reel .reel-inner { grid-template-columns: clamp(170px, 16vw, 220px) minmax(0, 1fr) clamp(170px, 16vw, 220px); gap: 24px; }
@@ -1813,7 +1840,9 @@
       .hero-info .hero-hours { margin: 8px 0 14px; }
       .hero-info .actions {
         justify-content: center;
-        flex-wrap: wrap;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
         gap: 10px;
       }
       .hero-icons { margin-top: 12px; }
@@ -2318,8 +2347,8 @@
       <p class="hero-location">Salon By InStyle inside JCPenney<br class="hero-loc-break"> in Lake Havasu City</p>
       <p class="hero-hours">Mon · Wed · Fri, 11 AM–5 PM</p>
       <div class="actions">
-        <a class="cta" href="tel:+19287641850">Call (928) 764-1850</a>
-        <a class="ghost" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online</a>
+        <a class="cta" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book online</a>
+        <a class="ghost" href="tel:+19287641850">Call (928) 764-1850</a>
       </div>
       <div class="hero-icons">
         <a class="pin-btn" href="https://www.google.com/maps/search/?api=1&amp;query=5651+Hwy+95+N,+Lake+Havasu+City,+AZ+86404" target="_blank" rel="noopener noreferrer" aria-label="Directions on Google Maps" title="Directions on Google Maps">
@@ -2520,7 +2549,7 @@
       </div>
       <div class="actions reel-cta-row">
         <a class="cta" href="https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html" target="_blank" rel="noopener noreferrer">Book with Glory</a>
-        <a class="cta reel-call" href="tel:+19287641850">Call (928) 764-1850</a>
+        <a class="ghost" href="tel:+19287641850">Call (928) 764-1850</a>
       </div>
       <div class="actions reel-link-row">
         <a class="ghost" href="https://www.facebook.com/reel/1426947499249611" target="_blank" rel="noopener noreferrer">Facebook reel</a>
