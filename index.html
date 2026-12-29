@@ -1892,7 +1892,7 @@
     #reviews .section-note { margin-bottom: 28px; }
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
       gap: 18px;
       margin: 0 0 28px;
     }
@@ -1903,6 +1903,8 @@
       border-top: 3px solid #ff2e88;
       padding: 24px 22px 22px;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
     .review-stars {
       margin: 0 0 10px;
@@ -1925,6 +1927,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-weight: 500;
+      margin-top: auto;
     }
     .reviews-empty {
       max-width: 36em;
@@ -2669,6 +2672,11 @@
         <p class="review-stars" aria-label="Rated 5 out of 5">★★★★★</p>
         <blockquote>Wow, I just can't say enough about my experience with Glory. She is so knowledgeable and helpful. She takes the time to talk to you about your hair and what you would like. She gives you helpful hints and what to do and not to do with your hair. I trust her completely. It is definitely a treat to sit in her chair!</blockquote>
         <footer>Tammy Berg</footer>
+      </article>
+      <article class="review-card">
+        <p class="review-stars" aria-label="Rated 5 out of 5">★★★★★</p>
+        <blockquote>My daughter Adriana had a wonderful experience with Glory! The haircut and color turned out fantastic, and we couldn't be happier with the results. I had given my daughter a gift card to have her hair done. Glory took the time to listen to what Adriana wanted, offered helpful suggestions, and made sure my daughter was comfortable throughout the entire appointment. She is personable, friendly, professional, and truly takes pride in her work. It's refreshing to find someone who listens to their clients and delivers such great results. I highly recommend her to anyone looking for a talented hairstylist! I've suggested to my other daughter to see Glory.</blockquote>
+        <footer>Michael Werdin</footer>
       </article>
     </div>
     <p class="reviews-empty" hidden>Been in Glory&#8217;s chair? Share your experience below — approved reviews are featured here.</p>
