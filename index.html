@@ -3466,7 +3466,7 @@
         for (var i = 0; i < seasons.length; i++) {
           if (inRange(stamp, seasons[i].start, seasons[i].end)) return seasons[i];
         }
-        return cfg.defaultIcon || { id: "heart", icon: "heart", label: "Hidden heart" };
+        return cfg.defaultIcon || { id: "heart", icon: "heart", label: "Hidden heart", plural: "hearts" };
       }
       function activeSpots() {
         return heartSpots.slice();
@@ -3625,7 +3625,7 @@
           return activeSpots().some(function (spot) { return spot.id === id; });
         });
         countEl.hidden = found.length === 0;
-        countEl.textContent = found.length + " of " + total + " hearts found";
+        countEl.textContent = found.length + " of " + total + " " + ((season && season.plural) || "hearts") + " found";
       }
       function loadRecent() {
         try {
