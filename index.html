@@ -2289,14 +2289,14 @@
     .heart-egg {
       position: absolute;
       z-index: 1;
-      width: var(--heart-size, 26px);
-      height: var(--heart-size, 26px);
-      padding: 5px;
+      width: var(--heart-size, 36px);
+      height: var(--heart-size, 36px);
+      padding: 6px;
       border: 0;
       background: transparent;
       color: #ff2e88;
       cursor: pointer;
-      opacity: 0.52;
+      opacity: 0.7;
       line-height: 0;
       transform: rotate(var(--heart-rot, 0deg));
       transition: opacity .18s ease, transform .18s ease;
@@ -2322,10 +2322,10 @@
     }
     @media (max-width: 900px) {
       .heart-egg {
-        width: 34px;
-        height: 34px;
-        padding: 7px;
-        opacity: 0.64;
+        width: max(44px, var(--heart-size, 46px));
+        height: max(44px, var(--heart-size, 46px));
+        padding: 8px;
+        opacity: 0.76;
       }
     }
     .heart-count {
@@ -2403,19 +2403,18 @@
       inset: 0;
       z-index: 80;
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
     }
-    .heart-pop.open { display: flex; }
+    .heart-pop.open { display: block; }
     .heart-pop-backdrop {
       position: absolute;
       inset: 0;
       background: rgba(17, 16, 20, 0.46);
     }
     .heart-pop-card {
-      position: relative;
-      width: min(100%, 380px);
+      position: fixed;
+      width: min(380px, calc(100vw - 16px));
+      max-height: calc(100vh - 16px);
+      overflow: auto;
       background: #fffbfd;
       border: 1px solid #f0dce6;
       border-top: 3px solid #ff2e88;
@@ -2424,13 +2423,15 @@
       color: #111014;
     }
     .heart-pop-close {
-      position: absolute;
-      top: 8px;
-      right: 8px;
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 2;
       width: 36px;
       height: 36px;
+      margin: -10px -8px 0 8px;
       border: 0;
-      background: transparent;
+      background: #fffbfd;
       color: #5c5358;
       font-size: 24px;
       line-height: 1;
@@ -2848,7 +2849,7 @@
       </article>
       <article class="review-card">
         <p class="review-stars" aria-label="Rated 5 out of 5">★★★★★</p>
-        <blockquote>My daughter Adriana had a wonderful experience with Glory! The haircut and color turned out fantastic, and we couldn't be happier with the results. I had given my daughter a gift card to have her hair done. Glory took the time to listen to what Adriana wanted, offered helpful suggestions, and made sure my daughter was comfortable throughout the entire appointment. She is personable, friendly, professional, and truly takes pride in her work. It's refreshing to find someone who listens to their clients and delivers such great results. I highly recommend her to anyone looking for a talented hairstylist! I've suggested to my other daughter to see Glory.</blockquote>
+        <blockquote>My daughter Adriana had a wonderful experience with Glory! The haircut and color turned out fantastic, and we couldn't be happier with the results. I had given my daughter a gift card to have her hair done. Glory took the time to listen to what Adriana wanted, offered helpful suggestions, and made sure my daughter was comfortable throughout the entire appointment. She is personable, friendly, professional, and truly takes pride in her work. It's refreshing to find someone who listens to their clients and delivers such great results. I highly recommend her to anyone looking for a talented hairstylist! I've suggested to my other daughter, Alison, to see Glory.</blockquote>
         <footer>Michael Werdin</footer>
       </article>
     </div>
@@ -2939,7 +2940,7 @@
       <button class="vip-close" id="vip-close" type="button">Obviously ✨</button>
     </div>
   </div>
-  <p class="heart-count" id="heart-count" hidden>0 of 20 hearts found</p>
+  <p class="heart-count" id="heart-count" hidden>0 of 50 hearts found</p>
   <div class="heart-pop" id="heart-pop" hidden>
     <div class="heart-pop-backdrop" data-heart-close></div>
     <div class="heart-pop-card" role="dialog" aria-modal="true" aria-labelledby="heart-pop-label" aria-describedby="heart-pop-text">
@@ -3402,28 +3403,21 @@
         shamrock: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2c1.7 0 3 1.4 3 3.1 0 .5-.1 1-.4 1.4 1.5-.5 3.2.3 3.8 1.8.6 1.6-.2 3.3-1.7 3.9-.5.2-1 .2-1.5.1.8 1.2.6 2.9-.6 3.8-1.2.9-2.9.7-3.8-.5-.9 1.2-2.6 1.4-3.8.5-1.2-.9-1.4-2.6-.6-3.8-.5.1-1 .1-1.5-.1-1.5-.6-2.3-2.3-1.7-3.9.6-1.5 2.3-2.3 3.8-1.8C8.7 7.3 8.6 6.8 8.6 6.3c0-1.7 1.3-3.1 3-3.1.2 0 .3 0 .4.1zm-.2 12.2c.4 1.8.3 3.5-.4 5.1h1.6c-.5-1.5-.6-3.2-.3-4.8-.3-.1-.6-.2-.9-.3z"/></svg>',
         pumpkin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2c.4 0 .8.4.8.9v1.2c2.8.3 5.4 2.2 6.4 5 .3.8.5 1.7.5 2.6 0 4-3.4 7.2-7.7 7.2S4.3 16.9 4.3 12.9c0-.9.2-1.8.5-2.6 1-2.8 3.6-4.7 6.4-5V4.1c0-.5.4-.9.8-.9zm-3.3 8.2c-.7 0-1.2.7-1.2 1.5s.5 1.5 1.2 1.5 1.2-.7 1.2-1.5-.5-1.5-1.2-1.5zm6.6 0c-.7 0-1.2.7-1.2 1.5s.5 1.5 1.2 1.5 1.2-.7 1.2-1.5-.5-1.5-1.2-1.5zM9.2 16.2c.8.7 1.8 1.1 2.8 1.1s2-.4 2.8-1.1c-.8-.3-1.8-.5-2.8-.5s-2 .2-2.8.5z"/></svg>'
       };
-      var spots = [
-        { id: "header", selector: "header", top: "auto", bottom: "2px", left: "8px", size: "22px", rot: "-14deg", mobile: { top: "8px", bottom: "auto", left: "auto", right: "6px" } },
-        { id: "hero-left", selector: ".hero", top: "auto", bottom: "10px", left: "10px", size: "26px", rot: "12deg" },
-        { id: "hero-right", selector: ".hero", top: "auto", bottom: "14px", right: "12px", size: "20px", rot: "-8deg" },
-        { id: "work-top", selector: "#work", top: "8px", right: "10px", size: "24px", rot: "16deg", mobile: { top: "204px", right: "2px", left: "auto" } },
-        { id: "work-mid", selector: "#work", top: "46%", left: "8px", size: "18px", rot: "-18deg", mobile: { top: "auto", bottom: "54px", right: "4px", left: "auto" } },
-        { id: "work-bottom", selector: "#work", top: "auto", bottom: "10px", left: "12px", size: "28px", rot: "7deg" },
-        { id: "services-top", selector: "#services", top: "10px", left: "10px", size: "22px", rot: "10deg", mobile: { top: "6px", left: "6px" } },
-        { id: "services-bottom", selector: "#services", top: "auto", bottom: "12px", right: "8px", size: "26px", rot: "-11deg" },
-        { id: "reel-top", selector: "#reel", top: "8px", right: "12px", size: "20px", rot: "18deg" },
-        { id: "reel-bottom", selector: "#reel", top: "auto", bottom: "10px", left: "10px", size: "24px", rot: "-6deg" },
-        { id: "about-top", selector: "#about", top: "12px", left: "10px", size: "22px", rot: "-16deg" },
-        { id: "about-mid", selector: "#about", top: "52%", right: "8px", size: "18px", rot: "9deg", mobile: { top: "auto", bottom: "46px", right: "4px" } },
-        { id: "about-bottom", selector: "#about", top: "auto", bottom: "12px", left: "12px", size: "26px", rot: "14deg" },
-        { id: "faq-top", selector: "#faq", top: "8px", right: "10px", size: "24px", rot: "-9deg", mobile: { top: "204px", right: "4px", left: "auto" } },
-        { id: "faq-bottom", selector: "#faq", top: "auto", bottom: "10px", left: "8px", size: "20px", rot: "15deg" },
-        { id: "reviews-top", selector: "#reviews", top: "10px", left: "10px", size: "22px", rot: "6deg", mobile: { top: "168px", left: "4px" } },
-        { id: "reviews-bottom", selector: "#reviews", top: "auto", bottom: "12px", right: "10px", size: "28px", rot: "-13deg" },
-        { id: "visit-top", selector: "#visit", top: "10px", right: "12px", size: "20px", rot: "11deg" },
-        { id: "visit-bottom", selector: "#visit", top: "auto", bottom: "14px", left: "10px", size: "24px", rot: "-7deg" },
-        { id: "footer", selector: "footer", top: "10px", right: "12px", size: "22px", rot: "17deg" }
+      var HEART_TOTAL = 50;
+      var HEART_SECTIONS = [
+        { selector: "header", count: 2 },
+        { selector: ".hero", count: 4 },
+        { selector: "#work", count: 7 },
+        { selector: "#services", count: 6 },
+        { selector: "#reel", count: 4 },
+        { selector: "#about", count: 8 },
+        { selector: "#faq", count: 5 },
+        { selector: "#reviews", count: 7 },
+        { selector: "#visit", count: 5 },
+        { selector: "body > footer", count: 2 }
       ];
+      var heartSpots = [];
+      var placeTimer = null;
       var pop = document.getElementById("heart-pop");
       var card = pop && pop.querySelector(".heart-pop-card");
       var closeBtn = document.getElementById("heart-pop-close");
@@ -3468,7 +3462,133 @@
         return cfg.defaultIcon || { id: "heart", icon: "heart", label: "Hidden heart" };
       }
       function activeSpots() {
-        return spots.slice();
+        return heartSpots.slice();
+      }
+      function makeRand(seed) {
+        var state = seed >>> 0;
+        return function () {
+          state = (state * 1664525 + 1013904223) >>> 0;
+          return state / 4294967296;
+        };
+      }
+      function collectObstacles() {
+        var obstacles = [];
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue || !node.nodeValue.trim()) continue;
+          var parent = node.parentElement;
+          if (!parent || parent.closest(".heart-egg, .heart-pop, .heart-count, script, style, noscript, .vip-modal, .lightbox, .milestone-lightbox")) continue;
+          var range = document.createRange();
+          range.selectNodeContents(node);
+          var rects = range.getClientRects();
+          for (var i = 0; i < rects.length; i++) {
+            var r = rects[i];
+            if (r.width < 1 || r.height < 1) continue;
+            obstacles.push({ l: r.left - 8, t: r.top - 8, r: r.right + 8, b: r.bottom + 8 });
+          }
+        }
+        document.querySelectorAll("a, button, img, input, select, textarea, iframe").forEach(function (el) {
+          if (el.closest(".heart-egg, .heart-pop, .heart-count, .vip-modal, .lightbox, .milestone-lightbox")) return;
+          var box = el.getBoundingClientRect();
+          if (box.width < 1 || box.height < 1) return;
+          obstacles.push({ l: box.left - 8, t: box.top - 8, r: box.right + 8, b: box.bottom + 8 });
+        });
+        return obstacles;
+      }
+      function boxHits(obstacles, x, y, size) {
+        var box = { l: x, t: y, r: x + size, b: y + size };
+        for (var i = 0; i < obstacles.length; i++) {
+          var o = obstacles[i];
+          if (box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t) return true;
+        }
+        return false;
+      }
+      function heartSizeFor(index, mobile, rand) {
+        var big = index % 8 === 0;
+        if (mobile) return big ? 52 : 44 + Math.round(rand() * 4);
+        return big ? 42 : 33 + Math.round(rand() * 4);
+      }
+      function scatterHearts() {
+        var mobile = window.matchMedia("(max-width: 900px)").matches;
+        var rand = makeRand(905017 + Math.round(window.innerWidth) * 17);
+        var obstacles = collectObstacles();
+        var placed = [];
+        function trySection(section, want, spacing, sizeScale) {
+          var host = document.querySelector(section.selector);
+          if (!host) return 0;
+          var hostBox = host.getBoundingClientRect();
+          var candidates = [];
+          var step = mobile ? 10 : 14;
+          var minSize = mobile ? 44 : 32;
+          for (var y = hostBox.top + 2; y <= hostBox.bottom - minSize; y += step) {
+            for (var x = hostBox.left + 2; x <= hostBox.right - minSize; x += step) {
+              candidates.push({ x: x + rand() * 5, y: y + rand() * 5 });
+            }
+          }
+          for (var i = candidates.length - 1; i > 0; i--) {
+            var j = Math.floor(rand() * (i + 1));
+            var swap = candidates[i];
+            candidates[i] = candidates[j];
+            candidates[j] = swap;
+          }
+          var got = 0;
+          for (var c = 0; c < candidates.length && got < want; c++) {
+            var size = Math.round(heartSizeFor(placed.length, mobile, rand) * sizeScale);
+            if (mobile) size = Math.max(44, size);
+            var rot = Math.round(rand() * 44 - 22);
+            var rad = rot * Math.PI / 180;
+            var extent = Math.ceil(size * (Math.abs(Math.cos(rad)) + Math.abs(Math.sin(rad))) * 1.14);
+            var px = candidates[c].x;
+            var py = candidates[c].y;
+            if (px < hostBox.left + 1 || py < hostBox.top + 1) continue;
+            if (px + size > hostBox.right - 1 || py + size > hostBox.bottom - 1) continue;
+            if (boxHits(obstacles, px - (extent - size) / 2, py - (extent - size) / 2, extent)) continue;
+            var cx = px + size / 2;
+            var cy = py + size / 2;
+            var crowded = placed.some(function (spot) {
+              return Math.hypot(spot.cx - cx, spot.cy - cy) < spacing;
+            });
+            if (crowded) continue;
+            placed.push({
+              selector: section.selector,
+              left: Math.round(px - hostBox.left),
+              top: Math.round(py - hostBox.top),
+              size: size,
+              rot: rot,
+              cx: cx,
+              cy: cy
+            });
+            got += 1;
+          }
+          return got;
+        }
+        HEART_SECTIONS.forEach(function (section) {
+          trySection(section, section.count, mobile ? 54 : 68, 1);
+        });
+        if (placed.length < HEART_TOTAL) {
+          HEART_SECTIONS.forEach(function (section) {
+            if (placed.length >= HEART_TOTAL) return;
+            var have = placed.filter(function (spot) { return spot.selector === section.selector; }).length;
+            trySection(section, Math.max(section.count, have + 2), mobile ? 46 : 56, 0.92);
+          });
+        }
+        if (placed.length < HEART_TOTAL) {
+          HEART_SECTIONS.forEach(function (section) {
+            if (placed.length >= HEART_TOTAL) return;
+            trySection(section, HEART_TOTAL, mobile ? 42 : 48, 0.88);
+          });
+        }
+        return placed.slice(0, HEART_TOTAL).map(function (spot, index) {
+          return {
+            id: "heart-" + (index + 1),
+            selector: spot.selector,
+            left: spot.left,
+            top: spot.top,
+            size: spot.size + "px",
+            rot: spot.rot + "deg"
+          };
+        });
       }
       function loadFound() {
         try {
@@ -3611,11 +3731,39 @@
         }
         pop.hidden = false;
         pop.classList.add("open");
-        closeBtn.focus();
+        positionPop(lastTrigger);
+        closeBtn.focus({ preventScroll: true });
+        if (photoEl && !photoEl.hidden) {
+          photoEl.onload = function () { positionPop(lastTrigger); };
+        }
+      }
+      function positionPop(trigger) {
+        if (!card || !trigger) return;
+        var heart = trigger.getBoundingClientRect();
+        var margin = 8;
+        var gap = 10;
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        card.style.maxHeight = Math.max(160, vh - margin * 2) + "px";
+        var cw = card.offsetWidth;
+        var ch = card.offsetHeight;
+        var below = heart.bottom + gap;
+        var above = heart.top - gap - ch;
+        var top;
+        if (below + ch <= vh - margin) top = below;
+        else if (above >= margin) top = above;
+        else top = Math.max(margin, Math.min(heart.top, vh - margin - ch));
+        var left = vw <= 900 ? (vw - cw) / 2 : heart.left + heart.width / 2 - cw / 2;
+        left = Math.max(margin, Math.min(left, vw - margin - cw));
+        top = Math.max(margin, Math.min(top, vh - margin - ch));
+        card.style.left = Math.round(left) + "px";
+        card.style.top = Math.round(top) + "px";
       }
       function openPop(trigger) {
         if (!config || !pop || !card) return;
         lastTrigger = trigger;
+        var scrollX = window.scrollX;
+        var scrollY = window.scrollY;
         var heartId = trigger.getAttribute("data-heart-id");
         var found = loadFound();
         var wasNew = found.indexOf(heartId) === -1;
@@ -3638,21 +3786,25 @@
             text: "Every hidden heart on the page is yours. Come sit in Glory's chair.",
             allFound: true
           });
-          return;
+        } else {
+          showCard(pickItem());
         }
-        showCard(pickItem());
+        if (window.scrollX !== scrollX || window.scrollY !== scrollY) window.scrollTo(scrollX, scrollY);
       }
       function closePop() {
         if (!pop || !pop.classList.contains("open")) return;
         pop.classList.remove("open");
         pop.hidden = true;
-        if (lastTrigger) lastTrigger.focus();
+        if (lastTrigger) lastTrigger.focus({ preventScroll: true });
       }
       function placeHearts() {
+        if (!season) return;
+        document.querySelectorAll(".heart-egg").forEach(function (el) { el.remove(); });
+        heartSpots = scatterHearts();
         var icon = ICONS[season.icon] || ICONS.heart;
-        activeSpots().forEach(function (spot, i) {
+        heartSpots.forEach(function (spot, i) {
           var host = document.querySelector(spot.selector);
-          if (!host || host.querySelector('[data-heart-id="' + spot.id + '"]')) return;
+          if (!host) return;
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "heart-egg";
@@ -3660,19 +3812,55 @@
           btn.setAttribute("aria-label", (season.label || "Hidden heart") + " " + (i + 1) + ": show a salon surprise");
           btn.style.setProperty("--heart-size", spot.size);
           btn.style.setProperty("--heart-rot", spot.rot);
-          var place = spot;
-          if (spot.mobile && window.matchMedia("(max-width: 900px)").matches) {
-            place = Object.assign({}, spot, spot.mobile);
-          }
-          btn.style.top = place.top && place.top !== "auto" ? place.top : "auto";
-          btn.style.bottom = place.bottom && place.bottom !== "auto" ? place.bottom : "auto";
-          btn.style.left = place.left && place.left !== "auto" ? place.left : "auto";
-          btn.style.right = place.right && place.right !== "auto" ? place.right : "auto";
+          btn.style.top = spot.top + "px";
+          btn.style.left = spot.left + "px";
+          btn.style.right = "auto";
+          btn.style.bottom = "auto";
           btn.innerHTML = icon;
           btn.addEventListener("click", function () { openPop(btn); });
           host.appendChild(btn);
         });
+        repairHeartOverlaps();
         updateCount();
+      }
+      function repairHeartOverlaps() {
+        var obstacles = collectObstacles();
+        document.querySelectorAll(".heart-egg").forEach(function (btn) {
+          var rect = btn.getBoundingClientRect();
+          if (!boxHits(obstacles, rect.left - 3, rect.top - 3, Math.max(rect.width, rect.height) + 6)) return;
+          var host = btn.parentElement;
+          var hostBox = host.getBoundingClientRect();
+          var size = rect.width;
+          var moved = false;
+          for (var step = 8; step <= 48 && !moved; step += 8) {
+            var tries = [[step, 0], [-step, 0], [0, step], [0, -step], [step, step], [-step, step], [step, -step], [-step, -step]];
+            for (var t = 0; t < tries.length; t++) {
+              var left = btn.offsetLeft + tries[t][0];
+              var top = btn.offsetTop + tries[t][1];
+              if (left < 1 || top < 1 || left + btn.offsetWidth > host.clientWidth - 1 || top + btn.offsetHeight > host.clientHeight - 1) continue;
+              var x = hostBox.left + left;
+              var y = hostBox.top + top;
+              if (boxHits(obstacles, x - 3, y - 3, btn.offsetWidth + 6)) continue;
+              btn.style.left = left + "px";
+              btn.style.top = top + "px";
+              moved = true;
+              break;
+            }
+          }
+          if (!moved) {
+            var id = btn.getAttribute("data-heart-id");
+            btn.remove();
+            heartSpots = heartSpots.filter(function (spot) { return spot.id !== id; });
+          }
+        });
+      }
+      function schedulePlace() {
+        clearTimeout(placeTimer);
+        placeTimer = setTimeout(function () {
+          if (!config || !season) return;
+          if (pop && pop.classList.contains("open")) return;
+          placeHearts();
+        }, 140);
       }
 
       if (!pop || !closeBtn || !labelEl || !textEl || !photoEl || !bookEl) return;
@@ -3688,8 +3876,21 @@
           config = cfg;
           season = currentSeason(cfg);
           placeHearts();
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedulePlace);
         })
         .catch(function () {});
+
+      window.addEventListener("resize", function () {
+        if (pop && pop.classList.contains("open")) closePop();
+        schedulePlace();
+      });
+      window.addEventListener("load", schedulePlace);
+      window.addEventListener("scroll", function () {
+        if (pop && pop.classList.contains("open")) positionPop(lastTrigger);
+      }, { passive: true });
+      document.querySelectorAll("img").forEach(function (img) {
+        if (!img.complete) img.addEventListener("load", schedulePlace);
+      });
 
       closeBtn.addEventListener("click", closePop);
       pop.addEventListener("click", function (e) {
