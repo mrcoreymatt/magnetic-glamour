@@ -12,12 +12,12 @@
   "perkChance": 15,
   "perkText": "Mention the pink heart at your first visit for a little extra treat.",
   "seasons": [
-    { "id": "sparkle", "icon": "sparkle", "label": "Hidden sparkle", "start": "12-01", "end": "01-06" },
-    { "id": "shamrock", "icon": "shamrock", "label": "Hidden shamrock", "start": "03-10", "end": "03-17" },
-    { "id": "pumpkin", "icon": "pumpkin", "label": "Hidden pumpkin", "start": "10-15", "end": "10-31" },
-    { "id": "valentine", "icon": "heart", "label": "Hidden heart", "start": "02-01", "end": "02-14", "heavy": true }
+    { "id": "sparkle", "icon": "sparkle", "label": "Hidden sparkle", "plural": "sparkles", "start": "12-01", "end": "01-06" },
+    { "id": "shamrock", "icon": "shamrock", "label": "Hidden shamrock", "plural": "shamrocks", "start": "03-10", "end": "03-17" },
+    { "id": "pumpkin", "icon": "pumpkin", "label": "Hidden pumpkin", "plural": "pumpkins", "start": "10-15", "end": "10-31" },
+    { "id": "valentine", "icon": "heart", "label": "Hidden heart", "plural": "hearts", "start": "02-01", "end": "02-14", "heavy": true }
   ],
-  "defaultIcon": { "id": "heart", "icon": "heart", "label": "Hidden heart" },
+  "defaultIcon": { "id": "heart", "icon": "heart", "label": "Hidden heart", "plural": "hearts" },
   "photos": [
     { "id": "photo-01", "src": "assets/hearts/01-cat-filter-tuesday-selfie.jpg", "alt": "Glory in a playful car selfie with a cat-nose filter", "caption": "Tuesday called. Glory answered with a cat-nose filter." },
     { "id": "photo-02", "src": "assets/hearts/02-cat-ears-selfie-with-friend.jpg", "alt": "Glory and a friend wearing cat-ear filters", "caption": "Cat ears, orange braids, and a friend who understood the assignment." },
