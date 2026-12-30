@@ -26,7 +26,14 @@
     { "id": "photo-05", "src": "assets/hearts/05-floral-velvet-jacket-selfie.jpg", "alt": "Glory smiling in a floral velvet jacket", "caption": "Floral velvet, brown hair, and an easy smile." },
     { "id": "photo-06", "src": "assets/hearts/06-goofing-around-with-salon-coworkers.jpg", "alt": "Glory goofing around with salon coworkers", "caption": "Salon day, scissors in hand, and the crew being gloriously goofy." },
     { "id": "photo-07", "src": "assets/hearts/07-color-bar-with-coworkers.jpg", "alt": "Glory with coworkers at the salon color bar", "caption": "Color bar smiles with the salon crew." },
-    { "id": "photo-08", "src": "assets/hearts/08-black-and-white-mirror-selfie.jpg", "alt": "Glory in a black-and-white salon mirror selfie with a pink heart", "caption": "Mirror selfie, salon cart, and one bright pink heart." }
+    { "id": "photo-08", "src": "assets/hearts/08-black-and-white-mirror-selfie.jpg", "alt": "Glory in a black-and-white salon mirror selfie with a pink heart", "caption": "Mirror selfie, salon cart, and one bright pink heart." },
+    { "id": "photo-09", "src": "assets/hearts/09-glory-love.jpg", "alt": "Glory selfie with a LOVE overlay" },
+    { "id": "photo-10", "src": "assets/hearts/10-glory-sparkle-hat.jpg", "alt": "Glory smiling in a sparkly holographic hat" },
+    { "id": "photo-11", "src": "assets/hearts/11-glory-and-mom.jpg", "alt": "Glory and her mom smiling together outdoors", "caption": "Glory & her mom 💕", "captionUnder": true },
+    { "id": "photo-12", "src": "assets/hearts/12-glory-mom-and-grandma.jpg", "alt": "Glory's mom and grandma together in a black-and-white photo", "caption": "Glory's mom & grandma 💕", "captionUnder": true },
+    { "id": "photo-13", "src": "assets/hearts/13-glory-dad-oliver-river.jpg", "alt": "Glory paddleboarding with her dad and their dog Oliver", "caption": "Paddleboarding with Dad (and Oliver) 💕", "captionUnder": true },
+    { "id": "photo-14", "src": "assets/hearts/14-gloria-diner.jpg", "alt": "Glory's grandma Gloria with Grandpa Greg at a diner", "caption": "Glory's grandma Gloria with Grandpa Greg 💕", "captionUnder": true },
+    { "id": "photo-15", "src": "assets/hearts/15-gloria-jun66.jpg", "alt": "Grandma Gloria in June 1966", "caption": "Grandma Gloria, June 1966 💕", "captionUnder": true }
   ],
   "tips": [
     "Rinse thoroughly after washing so Lake Havasu hard-water minerals are less likely to linger on the hair.",

@@ -2370,6 +2370,15 @@
       background: #111014;
     }
     .heart-pop-photo { max-height: 280px; object-fit: cover; }
+    .heart-pop-caption {
+      margin: -4px 0 10px;
+      color: #5c5358;
+      font-size: 13px;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+    .heart-pop-caption[hidden],
+    .heart-pop-text:empty { display: none; }
     .heart-pop-photo[hidden],
     .heart-ba[hidden],
     .heart-pop-cite[hidden],
@@ -2954,6 +2963,7 @@
       <button class="heart-pop-close" id="heart-pop-close" type="button" aria-label="Close">&times;</button>
       <p class="heart-pop-label" id="heart-pop-label">Glory's tip:</p>
       <img class="heart-pop-photo" id="heart-pop-photo" alt="" hidden>
+      <p class="heart-pop-caption" id="heart-pop-caption" hidden></p>
       <div class="heart-ba" id="heart-ba" hidden>
         <img id="heart-ba-before" alt="">
         <img class="heart-ba-after" id="heart-ba-after" alt="">
@@ -3431,6 +3441,7 @@
       var labelEl = document.getElementById("heart-pop-label");
       var textEl = document.getElementById("heart-pop-text");
       var photoEl = document.getElementById("heart-pop-photo");
+      var photoCaptionEl = document.getElementById("heart-pop-caption");
       var citeEl = document.getElementById("heart-pop-cite");
       var bookEl = document.getElementById("heart-pop-book");
       var baEl = document.getElementById("heart-ba");
@@ -3711,6 +3722,11 @@
       function resetCard() {
         photoEl.hidden = true;
         photoEl.removeAttribute("src");
+        if (photoCaptionEl) {
+          photoCaptionEl.hidden = true;
+          photoCaptionEl.textContent = "";
+        }
+        if (card) card.setAttribute("aria-describedby", "heart-pop-text");
         baEl.hidden = true;
         citeEl.hidden = true;
         citeEl.textContent = "";
@@ -3724,7 +3740,14 @@
           photoEl.hidden = false;
           photoEl.src = item.photo.src;
           photoEl.alt = item.photo.alt || "";
-          textEl.textContent = item.photo.caption;
+          if (item.photo.captionUnder && item.photo.caption && photoCaptionEl) {
+            photoCaptionEl.hidden = false;
+            photoCaptionEl.textContent = item.photo.caption;
+            textEl.textContent = "";
+            if (card) card.setAttribute("aria-describedby", "heart-pop-caption");
+          } else {
+            textEl.textContent = item.photo.caption || "";
+          }
         } else if (item.beforeAfter) {
           baEl.hidden = false;
           baBefore.src = item.beforeAfter.before;
@@ -3879,7 +3902,7 @@
         }, 140);
       }
 
-      if (!pop || !closeBtn || !labelEl || !textEl || !photoEl || !bookEl) return;
+      if (!pop || !closeBtn || !labelEl || !textEl || !photoEl || !photoCaptionEl || !bookEl) return;
       if (baRange) {
         baRange.addEventListener("input", function () {
           baEl.style.setProperty("--ba", baRange.value + "%");
