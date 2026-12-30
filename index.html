@@ -3464,6 +3464,15 @@
       function activeSpots() {
         return heartSpots.slice();
       }
+      function freshSeed() {
+        if (window.crypto && crypto.getRandomValues) {
+          var buf = new Uint32Array(1);
+          crypto.getRandomValues(buf);
+          return buf[0] || 1;
+        }
+        return ((Math.random() * 4294967296) >>> 0) || 1;
+      }
+      var heartSeed = freshSeed();
       function makeRand(seed) {
         var state = seed >>> 0;
         return function () {
@@ -3511,7 +3520,7 @@
       }
       function scatterHearts() {
         var mobile = window.matchMedia("(max-width: 900px)").matches;
-        var rand = makeRand(905017 + Math.round(window.innerWidth) * 17);
+        var rand = makeRand(heartSeed);
         var obstacles = collectObstacles();
         var placed = [];
         function trySection(section, want, spacing, sizeScale) {
