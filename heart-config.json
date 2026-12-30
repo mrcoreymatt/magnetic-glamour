@@ -12,7 +12,7 @@
   "perkChance": 15,
   "perkText": "Mention the pink heart at your first visit for a little extra treat.",
   "seasons": [
-    { "id": "snow", "icon": "snow", "label": "Hidden snowflake", "start": "12-01", "end": "01-06" },
+    { "id": "sparkle", "icon": "sparkle", "label": "Hidden sparkle", "start": "12-01", "end": "01-06" },
     { "id": "shamrock", "icon": "shamrock", "label": "Hidden shamrock", "start": "03-10", "end": "03-17" },
     { "id": "pumpkin", "icon": "pumpkin", "label": "Hidden pumpkin", "start": "10-15", "end": "10-31" },
     { "id": "valentine", "icon": "heart", "label": "Hidden heart", "start": "02-01", "end": "02-14", "heavy": true }
