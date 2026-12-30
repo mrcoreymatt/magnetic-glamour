@@ -1,0 +1,84 @@
+{
+  "bookingUrl": "https://www.jcpenney.com/locations/az/lake-havasu-city/salon-lake-havasu-city-az-2940.html",
+  "weights": {
+    "photo": 4,
+    "tip": 5,
+    "joke": 2,
+    "love": 2,
+    "book": 1,
+    "beforeAfter": 1
+  },
+  "perkEnabled": false,
+  "perkChance": 15,
+  "perkText": "Mention the pink heart at your first visit for a little extra treat.",
+  "seasons": [
+    { "id": "snow", "icon": "snow", "label": "Hidden snowflake", "start": "12-01", "end": "01-06" },
+    { "id": "shamrock", "icon": "shamrock", "label": "Hidden shamrock", "start": "03-10", "end": "03-17" },
+    { "id": "pumpkin", "icon": "pumpkin", "label": "Hidden pumpkin", "start": "10-15", "end": "10-31" },
+    { "id": "valentine", "icon": "heart", "label": "Hidden heart", "start": "02-01", "end": "02-14", "heavy": true }
+  ],
+  "defaultIcon": { "id": "heart", "icon": "heart", "label": "Hidden heart" },
+  "photos": [
+    { "id": "photo-01", "src": "assets/hearts/01-cat-filter-tuesday-selfie.jpg", "alt": "Glory in a playful car selfie with a cat-nose filter", "caption": "Tuesday called. Glory answered with a cat-nose filter." },
+    { "id": "photo-02", "src": "assets/hearts/02-cat-ears-selfie-with-friend.jpg", "alt": "Glory and a friend wearing cat-ear filters", "caption": "Cat ears, orange braids, and a friend who understood the assignment." },
+    { "id": "photo-03", "src": "assets/hearts/03-pink-sweater-selfie.jpg", "alt": "Glory smiling in a peach-pink knit sweater", "caption": "Peach knit, purple-pink ends, and a very good hair day." },
+    { "id": "photo-04", "src": "assets/hearts/04-dressed-in-white-with-friend.jpg", "alt": "Glory and a pink-haired friend dressed in white", "caption": "All white, a little pink hair, and a cheerful escalator selfie." },
+    { "id": "photo-05", "src": "assets/hearts/05-floral-velvet-jacket-selfie.jpg", "alt": "Glory smiling in a floral velvet jacket", "caption": "Floral velvet, brown hair, and an easy smile." },
+    { "id": "photo-06", "src": "assets/hearts/06-goofing-around-with-salon-coworkers.jpg", "alt": "Glory goofing around with salon coworkers", "caption": "Salon day, scissors in hand, and the crew being gloriously goofy." },
+    { "id": "photo-07", "src": "assets/hearts/07-color-bar-with-coworkers.jpg", "alt": "Glory with coworkers at the salon color bar", "caption": "Color bar smiles with the salon crew." },
+    { "id": "photo-08", "src": "assets/hearts/08-black-and-white-mirror-selfie.jpg", "alt": "Glory in a black-and-white salon mirror selfie with a pink heart", "caption": "Mirror selfie, salon cart, and one bright pink heart." }
+  ],
+  "tips": [
+    "Rinse thoroughly after washing so Lake Havasu hard-water minerals are less likely to linger on the hair.",
+    "An occasional clarifying wash can help lift the dull film that desert dust and hard water sometimes leave behind.",
+    "Wet hair stretches easily, so detangle gently and start at the ends rather than pulling from the roots.",
+    "A precision cut is shaped to fall a certain way; ask Glory how your cut is meant to dry so home styling matches the plan.",
+    "A cooler rinse is a simple habit many people use after washing fashion color.",
+    "Strong desert sun can fade vivid color; a hat or shade on long outdoor days is an easy extra step.",
+    "Balayage is designed to grow out softly, so regular trims can keep the ends looking neat between color visits.",
+    "Blonde hair can pick up warmth from sun and minerals; mention brassiness at your next appointment so Glory can talk through maintenance.",
+    "A smooth pillowcase can reduce overnight friction that roughs up a blowout or curl set.",
+    "Put conditioner mainly on mid-lengths and ends if your roots tend to get oily quickly.",
+    "Use a heat protectant before blow-drying, curling, or straightening color-treated hair.",
+    "If you swim, wet your hair with clean water first so it takes up less pool water.",
+    "After the pool or lake, rinse as soon as you can and follow with a gentle cleanse.",
+    "Let a blowout cool completely before brushing it out if you want the shape to last longer.",
+    "Dry shampoo can refresh roots between washes, but still shampoo when the scalp feels coated.",
+    "A loose braid or pin curls overnight can refresh waves without another round of heat.",
+    "Bring two or three inspiration photos to a color consult so you and Glory start from the same picture.",
+    "Desert air is dry; a light leave-in on the ends can help hair feel softer between wash days.",
+    "Trim when the outline of the cut starts to soften, rather than waiting until the shape feels gone.",
+    "Keep hot tools moving and use a moderate setting on color-treated hair instead of the highest heat."
+  ],
+  "jokes": [
+    "Why did the hairstylist bring a pencil to work? She wanted to draw attention to the layers.",
+    "What do you call a salon that only cuts bangs? A fringe benefit.",
+    "Why don't hairdressers ever get lost? They always know the straight path.",
+    "What did one hair say to the other? It looks like we've reached the split ends.",
+    "Why did the barber win the talent show? He had a cutting-edge act.",
+    "How does a hairstylist greet a friend? Nice to mane you!",
+    "What's a hairstylist's favorite kind of music? Anything with good highlights.",
+    "Why did the curl refuse to straighten up? It was going through a twist.",
+    "Why was the comb so good at networking? It always knew how to pick things up.",
+    "Why did the hairdresser sit by the window? She wanted to keep an eye on the fringe."
+  ],
+  "love": [
+    { "id": "love-tammy-1", "name": "Tammy Berg", "quote": "It is definitely a treat to sit in her chair!" },
+    { "id": "love-tammy-2", "name": "Tammy Berg", "quote": "I trust her completely." },
+    { "id": "love-michael-1", "name": "Michael Werdin", "quote": "I highly recommend her to anyone looking for a talented hairstylist!" },
+    { "id": "love-michael-2", "name": "Michael Werdin", "quote": "The haircut and color turned out fantastic, and we couldn't be happier with the results." }
+  ],
+  "beforeAfter": {
+    "id": "ba-blonde",
+    "before": "work-gallery/before-blonde.jpg",
+    "after": "work-gallery/after-blonde.jpg",
+    "beforeAlt": "Before: long brassy grown-out blonde hair",
+    "afterAlt": "After: cool ash blonde hair with a precision blunt cut",
+    "caption": "Brassy blonde to cool ash blonde with a precision blunt cut."
+  },
+  "book": {
+    "id": "book-now",
+    "label": "Book with Glory",
+    "text": "Ready for your next visit? Book with Glory at Salon By InStyle inside JCPenney."
+  }
+}
